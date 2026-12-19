@@ -1,113 +1,170 @@
 import React, { useState, useRef } from 'react';
-import { Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 const ContactForm = () => {
-  const form = useRef();
-  const [status, setStatus] = useState('idle'); // idle, sending, success, error
+  const formRef = useRef(null);
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    if (status === 'sending' || !formRef.current) return;
+
+    const formData = new FormData(formRef.current);
+    const templateParams = {
+      name: String(formData.get('name') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      message: String(formData.get('message') || '').trim()
+    };
+
+    if (!templateParams.name || !templateParams.email || !templateParams.message) {
+      return;
+    }
+
     setStatus('sending');
 
-    // REPLACE THESE WITH YOUR ACTUAL EMAILJS CREDENTIALS
-    // Sign up at https://www.emailjs.com/
-    const SERVICE_ID = 'service_4qautwm';
+    const SERVICE_ID = 'service_c8xntrp';
     const TEMPLATE_ID = 'template_vdb4s8l';
     const PUBLIC_KEY = '5vMRchHAOs6Ub7eJ6';
 
-    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
-      .then((result) => {
-        console.log(result.text);
-        setStatus('success');
-      }, (error) => {
-        console.log(error.text);
-        setStatus('error');
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, {
+        publicKey: PUBLIC_KEY
       });
+      setStatus('success');
+    } catch (err) {
+      console.error('EmailJS submission failed:', err);
+      setStatus('error');
+    }
   };
 
   if (status === 'success') {
     return (
-      <div className="w-full max-w-lg mx-auto p-8 bg-green-50 rounded-2xl border border-green-100 text-center">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-8 h-8 text-green-600" />
+      <div
+        role="status"
+        aria-live="polite"
+        className="status-badge p-8 rounded-2xl"
+      >
+        <div className="flex items-start gap-4">
+          <CheckCircle2
+            className="w-6 h-6 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div>
+            <h3 className="text-lg font-semibold text-ink">
+              Message sent
+            </h3>
+            <p className="text-sm mt-1 leading-relaxed">
+              Thanks for getting in touch. I’ll respond as soon as possible.
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus('idle')}
+              className="mt-4 text-sm font-medium underline underline-offset-4 hover:opacity-80 cursor-pointer"
+            >
+              Send another message
+            </button>
+          </div>
         </div>
-        <h3 className="text-xl font-bold text-green-800 mb-2">Message Sent!</h3>
-        <p className="text-green-700">
-          Thanks for reaching out. I'll get back to you as soon as possible.
-        </p>
-        <button
-          onClick={() => setStatus('idle')}
-          className="mt-6 text-sm font-medium text-green-700 hover:text-green-800 underline"
-        >
-          Send another message
-        </button>
       </div>
     );
   }
 
   return (
-    <form ref={form} onSubmit={sendEmail} className="w-full max-w-lg mx-auto space-y-4">
+    <form
+      ref={formRef}
+      method="POST"
+      onSubmit={sendEmail}
+      className="space-y-5"
+    >
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1 text-left">Name</label>
+        <label
+          htmlFor="contact-name"
+          className="block text-sm font-medium text-ink mb-1.5"
+        >
+          Name <span aria-hidden="true" className="text-accent-cyan">*</span>
+        </label>
         <input
           type="text"
-          id="name"
+          id="contact-name"
           name="name"
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
-          placeholder="Your Name"
+          autoComplete="name"
+          enterKeyHint="next"
+          placeholder="Your full name"
           disabled={status === 'sending'}
+          className="form-field w-full px-4 py-3 rounded-xl bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-accent-cyan focus:bg-surface outline-none transition-colors"
         />
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1 text-left">Email</label>
+        <label
+          htmlFor="contact-email"
+          className="block text-sm font-medium text-ink mb-1.5"
+        >
+          Email <span aria-hidden="true" className="text-accent-cyan">*</span>
+        </label>
         <input
           type="email"
-          id="email"
+          id="contact-email"
           name="email"
           required
-          className="w-full px-4 py-3 rounded-xl bg-white/50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
-          placeholder="your@email.com"
+          autoComplete="email"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="next"
+          placeholder="you@company.com"
           disabled={status === 'sending'}
+          className="form-field w-full px-4 py-3 rounded-xl bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-accent-cyan focus:bg-surface outline-none transition-colors"
         />
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1 text-left">Message</label>
+        <label
+          htmlFor="contact-message"
+          className="block text-sm font-medium text-ink mb-1.5"
+        >
+          Message <span aria-hidden="true" className="text-accent-cyan">*</span>
+        </label>
         <textarea
-          id="message"
+          id="contact-message"
           name="message"
           required
           rows={4}
-          className="w-full px-4 py-3 rounded-xl bg-white/50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-none"
-          placeholder="How can I help you?"
+          enterKeyHint="send"
+          placeholder="Tell me about your team, design system challenge, or role..."
           disabled={status === 'sending'}
+          className="form-field w-full px-4 py-3 rounded-xl bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-accent-cyan focus:bg-surface outline-none transition-colors resize-y"
         />
       </div>
 
       {status === 'error' && (
-        <div className="flex items-center gap-2 text-red-600 text-sm bg-red-50 p-3 rounded-lg">
-          <AlertCircle size={16} />
-          <span>Something went wrong. Please try again later.</span>
+        <div
+          role="alert"
+          className="flex items-center gap-2.5 text-ink text-sm bg-red-500/12 border border-red-500/35 p-3.5 rounded-xl"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 text-red-500" aria-hidden="true" />
+          <span>
+            Unable to send right now. Please try again or email me directly.
+          </span>
         </div>
       )}
 
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/30 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] bg-btn-primary text-btn-primary-ink text-sm font-semibold rounded-full hover:bg-accent hover:text-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer shadow-md"
       >
         {status === 'sending' ? (
           <>
-            <Loader2 size={20} className="animate-spin" />
-            Sending...
+            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            <span>Sending…</span>
           </>
         ) : (
           <>
-            <Send size={20} />
-            Send Message
+            <Send className="w-4 h-4" aria-hidden="true" />
+            <span>Send Message</span>
           </>
         )}
       </button>

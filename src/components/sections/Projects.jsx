@@ -1,132 +1,257 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { projects } from '../../data/portfolioData';
 import ProjectModal from '../ui/ProjectModal';
 
+const EASE = [0.22, 1, 0.36, 1];
+const categories = ['All', 'Design Systems', 'AI & Design Ops', 'Product & UI'];
+
+const findProjectFromUrl = () => {
+  if (typeof window === 'undefined') return null;
+  const section = new URLSearchParams(window.location.search).get('section');
+  if (!section) return null;
+  const normalized = section.trim().toLowerCase();
+  return projects.find((p) => p.id.toLowerCase() === normalized) || null;
+};
+
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const projects = [
-    {
-      id: 'spark',
-      title: 'Spark Design System',
-      thumb: '/images/thumbs/spark.jpg',
-      shortDesc: 'A comprehensive case study detailing the creation of a scalable design system for a new British Gas product, built from the ground up.',
-      tools: 'Research, Planning, Management, UI design, Testing',
-      industry: ['Utility']
-    },
-    {
-      id: 'bg_brandRefresh',
-      title: 'British Gas - Brand Refresh',
-      thumb: '/images/thumbs/bg_brandRefresh.jpg',
-      shortDesc: 'A visual identity refresh for the British Gas brand, encompassing research, analysis, ideation, UI design, and rigorous testing.',
-      tools: 'Research, Analysis, Ideation, UI design, Testing',
-      industry: ['Energy']
-    },
-    {
-      id: 'rbs_travel',
-      title: 'RBS Travel',
-      thumb: '/images/thumbs/rbs_travel.jpg',
-      shortDesc: 'A dedicated travel booking platform for RBS customers, providing access to exclusive travel offers and benefits.',
-      tools: 'Illustrator, Photoshop, Invision',
-      industry: ['Travel', 'Banking', 'Loyalty']
-    },
-    {
-      id: 'centrica_designOps',
-      title: 'Centrica - Design Ops Setup',
-      thumb: '/images/thumbs/centrica_designOps.jpg',
-      shortDesc: 'A strategic initiative to streamline design operations, enhancing the efficiency and quality of the entire design ecosystem.',
-      tools: 'Sketch, Illustrator, Photoshop, Zeplin',
-      industry: ['Energy']
-    },
-    {
-      id: 'natwest_ui',
-      title: 'Natwest Premier App',
-      thumb: '/images/thumbs/natwest_ui.jpg',
-      shortDesc: 'A premium mobile application for NatWest Premier account holders, offering exclusive benefits and a seamless booking system.',
-      tools: 'Sketch, Illustrator, Photoshop, Zeplin',
-      industry: ['Banking', 'Loyalty']
-    },
-    {
-      id: 'accolade_ui',
-      title: 'Accolade Bank Benefits hub',
-      thumb: '/images/thumbs/accolade_dev.jpg',
-      shortDesc: 'A white-label product developed for the Mastercard Benefits Optimizer (MBO) program.',
-      tools: 'Illustrator, Photoshop',
-      industry: ['Banking', 'Loyalty']
+  // Sync deep-linked ?section=<projectId> on initial load & browser back/forward
+  useEffect(() => {
+    const initialProject = findProjectFromUrl();
+    if (initialProject) {
+      setSelectedProject(initialProject);
     }
-  ];
+
+    const handlePopState = () => {
+      setSelectedProject(findProjectFromUrl());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const openProject = useCallback((project) => {
+    setSelectedProject(project);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('section') !== project.id) {
+      url.searchParams.set('section', project.id);
+      window.history.pushState({ section: project.id }, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }, []);
+
+  const closeProject = useCallback(() => {
+    setSelectedProject(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('section')) {
+      url.searchParams.delete('section');
+      const nextSearch = url.searchParams.toString();
+      const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}${url.hash}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, []);
+
+  const visibleProjects = projects.filter((p) => !p.hidden);
+
+  const filtered =
+    activeCategory === 'All'
+      ? visibleProjects
+      : visibleProjects.filter((p) => p.category === activeCategory);
+
+  const featuredProjects = filtered.filter((p) => p.featured);
+  const archiveProjects = filtered.filter((p) => !p.featured);
 
   return (
-    <section id="work" className="py-20 relative overflow-hidden">
-      {/* Background Gradient Blob */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[100vw] bg-blue-200/20 rounded-full blur-3xl -z-10" />
+    <section id="work" className="py-16 sm:py-20 md:py-28 border-t border-hairline relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-wider text-accent-cyan block mb-2.5 sm:mb-3">
+              Selected Work
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-ink">
+              Systems, workflows &amp; product craft
+            </h2>
+          </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-thin text-slate-900">Selected Work</h2>
-          <p className="mt-4 text-slate-600 max-w-2xl mx-auto text-lg">
-            Here are some of the case studies of my recent work
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              onClick={() => setSelectedProject(project)}
-              className="group bg-white/40 backdrop-blur-md border border-white/50 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-            >
-              <div className="relative overflow-hidden aspect-square">
-                <img
-                  src={project.thumb}
-                  alt={project.title}
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="px-6 py-2 bg-white/90 backdrop-blur text-slate-900 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform hover:bg-white shadow-lg"
-                  >
-                    View Details
-                  </button>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.industry.map((tag, i) => (
-                    <span key={i} className="px-3 py-1 bg-slate-100 border border-white/50 text-slate-600 text-xs rounded-full font-medium backdrop-blur-sm">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="text-2xl font-light text-slate-900 mb-2">{project.title}</h3>
-                <p className="text-slate-600 text-sm mb-4 line-clamp-3 leading-relaxed">
-                  {project.shortDesc}
-                </p>
-                <p className="text-xs text-slate-500 border-t border-slate-200/50 pt-4 font-medium">
-                  {project.tools}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter projects by discipline"
+          >
+            {categories.map((category) => {
+              const isSelected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveCategory(category)}
+                  className={`relative isolate px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'text-btn-primary-ink font-semibold'
+                      : 'text-ink-secondary bg-pill border border-hairline hover:bg-pill-hover hover:text-ink'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="work-filter-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                      className="absolute inset-0 bg-btn-primary rounded-full z-0 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Flagship Visual Case Studies */}
+        {featuredProjects.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-8 sm:mb-10">
+            <AnimatePresence mode="popLayout">
+              {featuredProjects.map((project, idx) => (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE }}
+                  className="group relative studio-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent/60 focus-within:ring-offset-2 focus-within:ring-offset-canvas"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#07090f] border-b border-hairline">
+                      <img
+                        src={project.thumb}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20"
+                      />
+                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 shadow-sm">
+                        <img
+                          src={project.logo}
+                          alt={project.client}
+                          className="h-4 max-w-[90px] w-auto object-contain"
+                        />
+                      </div>
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-mono text-white">
+                        {project.year}
+                      </span>
+                    </div>
+
+                    <div className="p-5 sm:p-6">
+                      <h3 className="text-lg sm:text-xl font-semibold text-ink tracking-tight leading-snug mb-2 group-hover:text-accent-cyan transition-colors">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-sm text-ink-secondary leading-relaxed mb-4 sm:mb-5">
+                        {project.shortDesc}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tools.slice(0, 4).map((tool) => (
+                          <span
+                            key={tool}
+                            className="px-2.5 py-1 text-[11px] font-mono bg-pill text-ink-secondary rounded-md border border-hairline"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6">
+                    <button
+                      type="button"
+                      onClick={() => openProject(project)}
+                      className="w-full pt-3.5 min-h-[44px] border-t border-hairline flex items-center justify-between text-sm font-medium text-ink group-hover:text-accent-cyan transition-colors cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                    >
+                      <span>Read case study</span>
+                      <ArrowUpRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
+
+        {/* Archive & Visual Case Studies */}
+        {archiveProjects.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <AnimatePresence mode="popLayout">
+              {archiveProjects.map((project, idx) => (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE }}
+                  className="group relative studio-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent/60 focus-within:ring-offset-2 focus-within:ring-offset-canvas"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-surface-subtle border-b border-hairline">
+                      <img
+                        src={project.thumb}
+                        alt={project.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                      />
+                    </div>
+
+                    <div className="p-5">
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-ink-muted mb-2">
+                        <span className="text-accent-bright">{project.client}</span>
+                        <span>{project.year}</span>
+                      </div>
+
+                      <h3 className="text-lg font-semibold text-ink tracking-tight mb-2 group-hover:text-accent-cyan transition-colors">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-sm text-ink-secondary leading-relaxed line-clamp-3">
+                        {project.shortDesc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5">
+                    <button
+                      type="button"
+                      onClick={() => openProject(project)}
+                      className="w-full pt-3 min-h-[44px] border-t border-hairline flex items-center justify-between text-sm font-medium text-ink group-hover:text-accent-cyan transition-colors cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                    >
+                      <span>View details</span>
+                      <ArrowUpRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
 
       <ProjectModal
         project={selectedProject}
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={closeProject}
       />
     </section>
   );

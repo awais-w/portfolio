@@ -1,83 +1,205 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { profile, heroMetrics, selectedImpact } from '../../data/portfolioData';
 import BackgroundBlobs from '../ui/BackgroundBlobs';
-
 import Caricature from '../ui/Caricature';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center pt-20 relative overflow-hidden">
-      <BackgroundBlobs />
+    <>
+      <section
+        id="home"
+        className="relative overflow-hidden min-h-screen min-h-[100dvh] pt-24 pb-12 sm:pt-28 sm:pb-14 md:pt-24 md:pb-0 flex flex-col"
+      >
+        <BackgroundBlobs />
 
-      {/* Glass Overlay for better text readability if needed, or just let blobs show through */}
-      <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px] z-0" />
+        {/* Subtle architectural grid & soft frosted wash for text readability */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-studio-grid [mask-image:radial-gradient(ellipse_85%_70%_at_40%_30%,#000_40%,transparent_100%)] z-0"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-canvas/25 backdrop-blur-[1px] z-0"
+        />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
-          <div className="max-w-2xl w-full md:w-[66%]">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="inline-block px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/50 text-blue-700 font-semibold tracking-wide uppercase shadow-sm mb-6"
-            >
-              🧩 Design System Specialist
-            </motion.span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 w-full flex-1 flex flex-col">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 flex-1 items-center md:items-stretch">
+            {/* Editorial Intro Column */}
+            <div className="md:col-span-7 lg:col-span-7 text-left self-center md:py-12 lg:py-16">
+              {/* Desktop / Tablet: single unified pill */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
+                className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-hairline text-xs font-mono text-accent tracking-wide shadow-xs mb-6"
+              >
+                {profile.heroEyebrowItems.map((item, idx) => (
+                  <React.Fragment key={item.label}>
+                    {idx > 0 && (
+                      <span aria-hidden="true" className="text-ink-muted">
+                        ·
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <span aria-hidden="true" className="text-[13px] leading-none">
+                        {item.icon}
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                  </React.Fragment>
+                ))}
+              </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-6xl md:text-8xl font-thin text-black leading-tight mix-blend-multiply"
-            >
-              Awais Waheed
-            </motion.h1>
+              {/* Mobile: compact single-line role pills */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
+                className="flex sm:hidden flex-wrap items-center gap-1.5 mb-5"
+              >
+                {profile.heroEyebrowItems.map((item) => (
+                  <span
+                    key={item.label}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-hairline text-[11px] font-mono text-accent tracking-wide shadow-xs"
+                  >
+                    <span aria-hidden="true" className="text-[12px] leading-none">
+                      {item.icon}
+                    </span>
+                    <span>{item.label}</span>
+                  </span>
+                ))}
+              </motion.div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="mt-8 text-xl md:text-2xl text-slate-900 leading-relaxed max-w-2xl font-light"
-            >
-              <b>I architect scalable and accessible multi-brand design systems.</b>
-              <br />
-              Adaptive tokens, cohesive component libraries, AI-driven workflows, and governance models that work in the real world — everything teams need to design and deliver at scale.
-            </motion.p>
+              {/* Name + Punchy Positioning Lockup */}
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+                className="text-[3rem] sm:text-[4.25rem] md:text-[4.9rem] lg:text-[5.25rem] xl:text-[5.55rem] font-extralight tracking-[-0.025em] text-ink leading-[1.02] sm:whitespace-nowrap"
+              >
+                {profile.heroHeadline}
+              </motion.h1>
 
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.18, ease: EASE }}
+                className="mt-4 sm:mt-5 text-xl sm:text-2xl lg:text-[1.65rem] font-light text-ink leading-snug tracking-tight max-w-xl"
+              >
+                {profile.heroLead}
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.24, ease: EASE }}
+                className="mt-3.5 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-xl"
+              >
+                {profile.heroSubheadline}
+              </motion.p>
+
+              {/* Action Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
+                className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3"
+              >
+                <a
+                  href="#work"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] bg-btn-primary text-btn-primary-ink rounded-full text-sm font-semibold hover:bg-accent hover:text-white transition-colors duration-200 shadow-lg"
+                >
+                  <span>Explore Selected Work</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+
+                <div className="flex items-center gap-3">
+                  <a
+                    href="#contact"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] bg-surface/80 backdrop-blur-md text-ink border border-hairline rounded-full text-sm font-medium hover:bg-surface transition-colors duration-200 shadow-xs"
+                  >
+                    Get in Touch
+                  </a>
+
+                  <a
+                    href={profile.cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-3.5 min-h-[48px] text-sm font-medium text-ink-secondary hover:text-ink transition-colors"
+                  >
+                    <span>Download CV</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Experience & Delivery Metrics */}
+              <motion.dl
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.36, ease: EASE }}
+                className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5"
+              >
+                {heroMetrics.map((metric) => (
+                  <div key={metric.label} className="space-y-1">
+                    <dd className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+                      {metric.value}
+                    </dd>
+                    <dt className="text-[11px] font-mono uppercase tracking-wider text-accent-cyan">
+                      {metric.label}
+                    </dt>
+                    <p className="text-[11px] sm:text-xs text-ink-muted leading-snug">
+                      {metric.detail}
+                    </p>
+                  </div>
+                ))}
+              </motion.dl>
+            </div>
+
+            {/* Responsive Multi-Part Animated Avatar Column anchored flush to bottom hero border */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mt-12 flex flex-wrap gap-4"
+              initial={{ opacity: 0, x: 90 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
+              className="hidden md:flex md:col-span-5 lg:col-span-5 justify-end items-end self-end overflow-visible md:-mb-[14px] lg:-mb-[16px] md:-mr-12 lg:-mr-10 xl:-mr-12"
             >
-              <a
-                href="#work"
-                className="px-8 py-4 bg-blue-600/90 backdrop-blur-sm text-white rounded-xl font-medium hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/30 flex items-center gap-2"
-              >
-                View My Work <ArrowRight size={20} />
-              </a>
-              <a
-                href="#contact"
-                className="px-8 py-4 bg-white/50 backdrop-blur-md text-slate-800 border border-white/60 rounded-xl font-medium hover:bg-white/70 transition-all shadow-sm hover:shadow-md"
-              >
-                Contact Me
-              </a>
+              <Caricature />
             </motion.div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Pinned Caricature */}
-      <div className="absolute bottom-0 left-0 w-full z-50 hidden md:block pointer-events-none">
-        <div className="container mx-auto px-6 h-full relative">
-          <div className="absolute bottom-0 right-6 lg:right-[-40px] md:right-[-70px] pointer-events-auto [@media(max-height:700px)]:scale-[0.8] [@media(max-height:700px)]:origin-bottom-right transition-transform duration-300">
-            <Caricature />
-          </div>
+      {/* Selected Impact Strip seamlessly bridging into Selected Work */}
+      <div className="relative z-10 border-t border-hairline bg-canvas/95 backdrop-blur-sm py-10 sm:py-14 md:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {selectedImpact.map((item, idx) => (
+            <motion.div
+              key={item.index}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE }}
+              className="studio-card rounded-2xl p-5 transition-colors duration-300"
+            >
+              <div className="flex items-center justify-between text-[11px] font-mono mb-2.5">
+                <span className="text-ink-muted">{item.index}</span>
+                <span className="text-accent-cyan">{item.metric}</span>
+              </div>
+              <h2 className="text-base font-semibold text-ink tracking-tight mb-1.5">
+                {item.title}
+              </h2>
+              <p className="text-sm text-ink-secondary leading-relaxed">
+                {item.summary}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
-    </section>
+    </>
   );
 };
 
