@@ -1,20 +1,538 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #2563eb;
-  --color-secondary: #475569;
-  --color-dark: #0f172a;
-  --color-light: #f8fafc;
-  --font-sans: 'Inter', sans-serif;
+/* Semantic color tokens supporting automatic system scheme + manual light/dark override */
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette pairs */
+  --canvas-light: #f6f7fb;
+  --canvas-dark: #07090f;
+
+  --surface-light: #ffffff;
+  --surface-dark: #0e131f;
+
+  --surface-elevated-light: #ffffff;
+  --surface-elevated-dark: #141b2b;
+
+  --surface-subtle-light: #eef1f7;
+  --surface-subtle-dark: #111724;
+
+  --ink-light: #0b101b;
+  --ink-dark: #f8fafc;
+
+  --ink-secondary-light: #475569;
+  --ink-secondary-dark: #a1aec2;
+
+  --ink-muted-light: #64748b;
+  --ink-muted-dark: #7a88a0;
+
+  --hairline-light: rgba(15, 23, 42, 0.1);
+  --hairline-dark: rgba(255, 255, 255, 0.09);
+
+  --accent-light: #1d4ed8;
+  --accent-dark: #3b82f6;
+
+  --accent-bright-light: #2563eb;
+  --accent-bright-dark: #60a5fa;
+
+  --accent-cyan-light: #0284c7;
+  --accent-cyan-dark: #38bdf8;
+
+  --accent-soft-light: rgba(29, 78, 216, 0.09);
+  --accent-soft-dark: rgba(59, 130, 246, 0.16);
+
+  --pill-bg-light: rgba(15, 23, 42, 0.045);
+  --pill-bg-dark: rgba(255, 255, 255, 0.045);
+
+  --pill-hover-light: rgba(15, 23, 42, 0.085);
+  --pill-hover-dark: rgba(255, 255, 255, 0.09);
+
+  --btn-primary-bg-light: #0b101b;
+  --btn-primary-bg-dark: #ffffff;
+
+  --btn-primary-ink-light: #ffffff;
+  --btn-primary-ink-dark: #07090f;
+
+  --grid-line-light: rgba(15, 23, 42, 0.045);
+  --grid-line-dark: rgba(255, 255, 255, 0.045);
+
+  --card-from-light: rgba(255, 255, 255, 0.92);
+  --card-from-dark: rgba(22, 30, 48, 0.72);
+
+  --card-to-light: rgba(248, 250, 252, 0.98);
+  --card-to-dark: rgba(13, 18, 30, 0.86);
+
+  --card-border-light: rgba(15, 23, 42, 0.09);
+  --card-border-dark: rgba(255, 255, 255, 0.085);
+
+  --card-inset-light: rgba(255, 255, 255, 0.9);
+  --card-inset-dark: rgba(255, 255, 255, 0.06);
+
+  --card-shadow-light: rgba(15, 23, 42, 0.09);
+  --card-shadow-dark: rgba(0, 0, 0, 0.75);
+
+  --card-hover-border-light: rgba(29, 78, 216, 0.32);
+  --card-hover-border-dark: rgba(96, 165, 250, 0.3);
+
+  --hero-grad-from-light: #0b101b;
+  --hero-grad-from-dark: #ffffff;
+  --hero-grad-via-light: #1d4ed8;
+  --hero-grad-via-dark: #bae6fd;
+  --hero-grad-to-light: #0284c7;
+  --hero-grad-to-dark: #60a5fa;
+
+  --spotlight-light: rgba(29, 78, 216, 0.07);
+  --spotlight-dark: rgba(56, 189, 248, 0.08);
+
+  --status-bg-light: rgba(16, 185, 129, 0.12);
+  --status-bg-dark: rgba(16, 185, 129, 0.15);
+  --status-border-light: rgba(5, 150, 105, 0.28);
+  --status-border-dark: rgba(52, 211, 153, 0.3);
+  --status-ink-light: #047857;
+  --status-ink-dark: #6ee7b7;
+
+  /* Default (light) fallback for browsers without light-dark() */
+  --canvas: var(--canvas-light);
+  --surface: var(--surface-light);
+  --surface-elevated: var(--surface-elevated-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --ink: var(--ink-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --hairline: var(--hairline-light);
+  --accent: var(--accent-light);
+  --accent-bright: var(--accent-bright-light);
+  --accent-cyan: var(--accent-cyan-light);
+  --accent-soft: var(--accent-soft-light);
+  --pill-bg: var(--pill-bg-light);
+  --pill-hover: var(--pill-hover-light);
+  --btn-primary-bg: var(--btn-primary-bg-light);
+  --btn-primary-ink: var(--btn-primary-ink-light);
+  --grid-line: var(--grid-line-light);
+  --card-from: var(--card-from-light);
+  --card-to: var(--card-to-light);
+  --card-border: var(--card-border-light);
+  --card-inset: var(--card-inset-light);
+  --card-shadow: var(--card-shadow-light);
+  --card-hover-border: var(--card-hover-border-light);
+  --hero-grad-from: var(--hero-grad-from-light);
+  --hero-grad-via: var(--hero-grad-via-light);
+  --hero-grad-to: var(--hero-grad-to-light);
+  --spotlight: var(--spotlight-light);
+  --status-bg: var(--status-bg-light);
+  --status-border: var(--status-border-light);
+  --status-ink: var(--status-ink-light);
+
+  /* Reflect <meta name="color-scheme"> override back into CSS color-scheme */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --canvas: var(--canvas-dark);
+    --surface: var(--surface-dark);
+    --surface-elevated: var(--surface-elevated-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --ink: var(--ink-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --hairline: var(--hairline-dark);
+    --accent: var(--accent-dark);
+    --accent-bright: var(--accent-bright-dark);
+    --accent-cyan: var(--accent-cyan-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --pill-bg: var(--pill-bg-dark);
+    --pill-hover: var(--pill-hover-dark);
+    --btn-primary-bg: var(--btn-primary-bg-dark);
+    --btn-primary-ink: var(--btn-primary-ink-dark);
+    --grid-line: var(--grid-line-dark);
+    --card-from: var(--card-from-dark);
+    --card-to: var(--card-to-dark);
+    --card-border: var(--card-border-dark);
+    --card-inset: var(--card-inset-dark);
+    --card-shadow: var(--card-shadow-dark);
+    --card-hover-border: var(--card-hover-border-dark);
+    --hero-grad-from: var(--hero-grad-from-dark);
+    --hero-grad-via: var(--hero-grad-via-dark);
+    --hero-grad-to: var(--hero-grad-to-dark);
+    --spotlight: var(--spotlight-dark);
+    --status-bg: var(--status-bg-dark);
+    --status-border: var(--status-border-dark);
+    --status-ink: var(--status-ink-dark);
+  }
+
+  /* Modern automatic light-dark() resolution (follows color-scheme automatically) */
+  @supports (color: light-dark(white, black)) {
+    --canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --hairline: light-dark(var(--hairline-light), var(--hairline-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-bright: light-dark(var(--accent-bright-light), var(--accent-bright-dark));
+    --accent-cyan: light-dark(var(--accent-cyan-light), var(--accent-cyan-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --pill-bg: light-dark(var(--pill-bg-light), var(--pill-bg-dark));
+    --pill-hover: light-dark(var(--pill-hover-light), var(--pill-hover-dark));
+    --btn-primary-bg: light-dark(var(--btn-primary-bg-light), var(--btn-primary-bg-dark));
+    --btn-primary-ink: light-dark(var(--btn-primary-ink-light), var(--btn-primary-ink-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --card-from: light-dark(var(--card-from-light), var(--card-from-dark));
+    --card-to: light-dark(var(--card-to-light), var(--card-to-dark));
+    --card-border: light-dark(var(--card-border-light), var(--card-border-dark));
+    --card-inset: light-dark(var(--card-inset-light), var(--card-inset-dark));
+    --card-shadow: light-dark(var(--card-shadow-light), var(--card-shadow-dark));
+    --card-hover-border: light-dark(var(--card-hover-border-light), var(--card-hover-border-dark));
+    --hero-grad-from: light-dark(var(--hero-grad-from-light), var(--hero-grad-from-dark));
+    --hero-grad-via: light-dark(var(--hero-grad-via-light), var(--hero-grad-via-dark));
+    --hero-grad-to: light-dark(var(--hero-grad-to-light), var(--hero-grad-to-dark));
+    --spotlight: light-dark(var(--spotlight-light), var(--spotlight-dark));
+    --status-bg: light-dark(var(--status-bg-light), var(--status-bg-dark));
+    --status-border: light-dark(var(--status-border-light), var(--status-border-dark));
+    --status-ink: light-dark(var(--status-ink-light), var(--status-ink-dark));
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-soft: var(--accent-soft);
+  --color-pill: var(--pill-bg);
+  --color-pill-hover: var(--pill-hover);
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-ink: var(--btn-primary-ink);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
-  background-image: radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
-  background-color: #f8fafc;
-  /* Fallback / Base */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    accent-color: var(--accent);
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.625rem;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -5px rgb(37 99 235 / 0.35);
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+/* Studio architectural grid */
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Adaptive luminous card surface */
+.studio-card {
+  background: linear-gradient(180deg, var(--card-from) 0%, var(--card-to) 100%);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    inset 0 1px 0 var(--card-inset),
+    0 18px 40px -24px var(--card-shadow);
+}
+
+.studio-card:hover {
+  border-color: var(--card-hover-border);
+}
+
+/* Hero gradient headline accent */
+.hero-headline-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--hero-grad-from),
+    var(--hero-grad-via),
+    var(--hero-grad-to)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Adaptive emerald status pill */
+.status-badge {
+  background-color: var(--status-bg);
+  border: 1px solid var(--status-border);
+  color: var(--status-ink);
+}
+
+/* CSS-driven theme toggle icon visibility (works with system default & manual override) */
+.theme-icon-to-dark {
+  display: inline-flex;
+}
+.theme-icon-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-light {
+  display: inline-flex;
+}
+
+/* Hero ambient aurora & floating motion (compositor-only, reduced-motion safe) */
+@keyframes aurora-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, -28px, 0) scale(1.07);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-42px, 26px, 0) scale(1.09);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes signal-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-aurora-a {
+    animation: aurora-drift-a 16s ease-in-out infinite;
+  }
+  .animate-aurora-b {
+    animation: aurora-drift-b 20s ease-in-out infinite;
+  }
+  .animate-float-gentle {
+    animation: float-gentle 6.5s ease-in-out infinite;
+  }
+  .animate-signal-flow {
+    animation: signal-flow 2.4s linear infinite;
+  }
+}
+
+/* Native modal dialog: prevent scroll chaining & animate top-layer cleanly */
+dialog.project-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 1.25rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  width: min(94vw, 72rem);
+  height: min(90dvh, 56rem);
+  max-width: 72rem;
+  max-height: 90dvh;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.45);
+}
+
+dialog.project-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 639px) {
+  dialog.project-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+}
+
+dialog.project-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.project-dialog::backdrop {
+  background-color: rgba(4, 6, 12, 0.72);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.project-dialog {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+    transition:
+      opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.24s,
+      overlay 0.24s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.project-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.project-dialog[open] {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+  }
+
+  dialog.project-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.24s ease-out,
+      display 0.24s,
+      overlay 0.24s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.project-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.project-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Hero parallax blobs blend cleanly in both light and dark schemes */
+.hero-blobs {
+  opacity: 0.72;
+}
+
+.hero-blob {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hero-blobs {
+    opacity: 0.42;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hero-blob {
+    mix-blend-mode: screen;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-blobs {
+  opacity: 0.42;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-blob {
+  mix-blend-mode: screen;
+}
+
+/* Marquee ticker: opt-in motion only under prefers-reduced-motion: no-preference */
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: ticker-scroll 42s linear infinite;
+  }
+}
+
+.ticker-track[data-paused="true"],
+.ticker-viewport:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Non-intrusive form validation styling via :user-invalid */
+.form-field {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.form-field:user-invalid {
+  border-color: #ef4444;
 }

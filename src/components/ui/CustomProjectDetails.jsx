@@ -1,136 +1,180 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+
+const details = {
+  natwest_ui: {
+    logo: '/images/logos/natwest.png',
+    title: 'NatWest Premier App',
+    description:
+      'A mobile application for NatWest Premier account holders offering curated lifestyle benefits and seamless bookings—from cinema e-codes to holiday and event tickets.',
+    primaryImage: '/images/details-images/primary/natwest_ui.png',
+    gradient: 'bg-gradient-to-tr from-[#2c3399] via-[#7c5c99] to-[#e6a68c]',
+    tools: [
+      { name: 'Sketch', icon: '/images/tools/sketch.png' },
+      { name: 'Illustrator', icon: '/images/tools/illustrator.png' },
+      { name: 'Photoshop', icon: '/images/tools/photoshop.png' },
+      { name: 'Zeplin', icon: '/images/tools/zeplin.png' }
+    ],
+    activities: [
+      'Visual research, ideation, and high-craft UI exploration for a premier banking audience.',
+      'Partnered with UX, marketing, engineering, and product management to align experience and feasibility.',
+      'Translated NatWest brand language into accessible, mobile-first interaction patterns.',
+      'Defined component behaviours and collaborated closely with marketing on content integration.'
+    ],
+    screens: [
+      'image3.png',
+      'image1.png',
+      'image2.png',
+      'image4.png',
+      'image5.png',
+      'image6.png',
+      'image7.png',
+      'image8.png'
+    ].map((img) => `/images/slider/natwest_ui/${img}`)
+  },
+  accolade_ui: {
+    logo: '/images/logos/mastercard.png',
+    title: 'Accolade Bank Benefits Hub',
+    description:
+      'A white-label web product built for the Mastercard Benefits Optimizer (MBO) program—enabling partner banks to deploy branded loyalty hubs on a single themeable platform.',
+    primaryImage: '/images/details-images/primary/accolade.png',
+    gradient: 'bg-gradient-to-br from-[#166e75] via-[#1a5c87] to-[#7fb3bd]',
+    tools: [
+      { name: 'Illustrator', icon: '/images/tools/illustrator.png' },
+      { name: 'Photoshop', icon: '/images/tools/photoshop.png' }
+    ],
+    activities: [
+      'Created a modular white-label design language and reusable style guide.',
+      'Structured visual foundations so partner bank themes could be swapped cleanly.',
+      'Translated wireframe prototypes into responsive desktop and mobile interfaces.',
+      'Established visual standards adopted by designers across client rollouts.'
+    ],
+    screens: [
+      'desktop1.jpg',
+      'desktop2.jpg',
+      'desktop3.jpg',
+      'mobile1.jpg',
+      'mobile2.jpg',
+      'mobile3.jpg'
+    ].map((img) => `/images/slider/accolade_dev/${img}`)
+  }
+};
 
 const CustomProjectDetails = ({ project }) => {
-  const details = {
-    natwest_ui: {
-      logo: '/images/logos/natwest.png',
-      title: 'Natwest Premier App',
-      description: 'A mobile application for Natwest Premier account holders which offers some exclusive benefits and bookings system. Goal was to develop an Elite class app to target the high end Natwest premier account holders. The app main function was to give NatWest Premier customers access to different services, such us buying cinema e-codes, booking holidays and event tickets within a seamless experience.',
-      primaryImage: '/images/details-images/primary/natwest_ui.png',
-      gradient: 'bg-gradient-to-t from-[#3b41c5] via-[#a981bb] to-[#ffc8a9]',
-      tools: [
-        { name: 'Sketch', icon: '/images/tools/sketch.png' },
-        { name: 'Illustrator', icon: '/images/tools/illustrator.png' },
-        { name: 'Photoshop', icon: '/images/tools/photoshop.png' },
-        { name: 'Zeplin', icon: '/images/tools/zeplin.png' }
-      ],
-      activities: [
-        'Visual research, brainstorming, developing useful ideas.',
-        'Working closely with UX, marketing, software engineers and project management to devise an interface appealing to the high end market.',
-        'Utilization of the client branding and visual language to ensure usability and effectiveness of the product.',
-        'UI design and behaviour, integration of contents with the marketing team.',
-        'Developing the brand identity and visual language.'
-      ],
-      screens: [
-        'image3.png', 'image1.png', 'image2.png', 'image4.png',
-        'image5.png', 'image6.png', 'image7.png', 'image8.png'
-      ].map(img => `/images/slider/natwest_ui/${img}`)
-    },
-    accolade_ui: {
-      logo: '/images/logos/mastercard.png',
-      title: 'Accolade Bank Benefits Hub',
-      description: 'Accolade bank is a white-label product and part of Mastercard Benefits Optimizer (MBO) program. The MBO platform gives millions of Mastercard customers access to custom designed loyalty products. The objective is to develop a generic web-interface running on a plug-and-play platform to sell to third-party banks.',
-      primaryImage: '/images/details-images/primary/accolade.png',
-      gradient: 'bg-gradient-to-br from-[#1E8E97] via-[#1D6FA3] to-[#ABD7DD]',
-      tools: [
-        { name: 'Illustrator', icon: '/images/tools/illustrator.png' },
-        { name: 'Photoshop', icon: '/images/tools/photoshop.png' }
-      ],
-      activities: [
-        'Built a generic design language, laid out rules forming a style guide.',
-        'Formed a design which is easy to be themed as per the nature of the project.',
-        'Conversion of wireframe prototypes into visual interface.',
-        'Adaptive design which fits all screen across all platforms.',
-        'Laid out a design which the other designers in the team would follow to produce a full fledge Mockup of the product.'
-      ],
-      screens: [
-        'desktop1.jpg', 'desktop2.jpg', 'desktop3.jpg',
-        'mobile1.jpg', 'mobile2.jpg', 'mobile3.jpg'
-      ].map(img => `/images/slider/accolade_dev/${img}`)
-    }
-  };
-
   const data = details[project.id];
-
   if (!data) return null;
 
   return (
     <div className="w-full">
-      {/* Header Section */}
-      <div className="container mx-auto px-6 py-12">
-        <div className="max-w-4xl mx-auto text-center">
-          <img src={data.logo} alt={data.title} className="h-12 mx-auto mb-6 object-contain" />
-          <h2 className="text-4xl md:text-5xl font-thin text-slate-900 mb-6">{data.title}</h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
-            {data.description}
-          </p>
-
-          {project.industry && (
-            <div className="flex flex-wrap justify-center gap-2 mt-6">
-              {project.industry.map((tag, i) => (
-                <span key={i} className="px-3 py-1 bg-slate-100 text-slate-600 text-sm rounded-full font-medium">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 text-center">
+        <div className="inline-flex px-4 py-2 rounded-xl bg-white border border-black/10 shadow-xs mb-5">
+          <img
+            src={data.logo}
+            alt={data.title}
+            className="h-8 object-contain"
+          />
         </div>
+        <h2 className="text-3xl md:text-4xl font-semibold text-ink tracking-tight mb-4">
+          {data.title}
+        </h2>
+        <p className="text-base text-ink-secondary leading-relaxed max-w-2xl mx-auto">
+          {data.description}
+        </p>
+
+        {project.industry && (
+          <div className="flex flex-wrap justify-center gap-2 mt-5">
+            {project.industry.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 bg-pill border border-hairline text-ink-secondary text-xs font-mono rounded-full"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Primary Image Section */}
-      <div className={`w-full py-12 ${data.gradient}`}>
-        <div className="container mx-auto px-6 text-center">
+      <div className={`w-full py-10 ${data.gradient}`}>
+        <div className="max-w-4xl mx-auto px-6 text-center">
           <img
             src={data.primaryImage}
             alt={data.title}
-            className="max-w-full md:max-w-4xl mx-auto rounded-lg shadow-2xl"
+            className="max-w-full md:max-w-3xl mx-auto rounded-xl shadow-2xl"
           />
         </div>
       </div>
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-12 gap-12">
-          {/* Tools Section */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10 sm:space-y-12">
+        <div className="grid md:grid-cols-12 gap-8">
           <div className="md:col-span-4">
-            <h3 className="text-3xl font-light text-slate-900 mb-6">Tools Used</h3>
-            <ul className="space-y-4">
-              {data.tools.map((tool, index) => (
-                <li key={index} className="flex items-center gap-4">
-                  <img src={tool.icon} alt={tool.name} className="w-8 h-8 object-contain" />
-                  <span className="text-slate-700 font-medium">{tool.name}</span>
+            <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-4">
+              Tools Used
+            </h3>
+            <ul className="space-y-3">
+              {data.tools.map((tool) => (
+                <li key={tool.name} className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-lg bg-white border border-black/10 p-1 flex items-center justify-center shadow-xs">
+                    <img
+                      src={tool.icon}
+                      alt=""
+                      aria-hidden="true"
+                      className="w-full h-full object-contain"
+                    />
+                  </span>
+                  <span className="text-sm font-medium text-ink">
+                    {tool.name}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Activities Section */}
           <div className="md:col-span-8">
-            <h3 className="text-3xl font-light text-slate-900 mb-6">Activities</h3>
-            <ul className="space-y-3">
-              {data.activities.map((activity, index) => (
-                <li key={index} className="flex items-start gap-3 text-slate-600 leading-relaxed">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                  {activity}
+            <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-4">
+              Key Contributions
+            </h3>
+            <ul className="space-y-2.5">
+              {data.activities.map((activity) => (
+                <li
+                  key={activity}
+                  className="flex items-start gap-3 text-sm text-ink-secondary leading-relaxed"
+                >
+                  <span
+                    className="mt-2 w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{activity}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Screens Section */}
-        <div className="mt-16">
-          <h3 className="text-3xl font-light text-slate-900 mb-8">Screens</h3>
-          <p className="text-sm text-slate-500 mb-6">(Scroll horizontally to view more)</p>
+        <div>
+          <div className="flex items-baseline justify-between mb-4">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan">
+              Interface Screens
+            </h3>
+            <span className="text-xs text-ink-muted">Scroll horizontally</span>
+          </div>
 
-          <div className="flex overflow-x-auto gap-6 pb-8 snap-x">
+          <div className="flex overflow-x-auto gap-5 pb-4 snap-x">
             {data.screens.map((screen, index) => (
-              <div key={index} className="flex-none w-[300px] md:w-[400px] snap-center">
-                <a href={screen} target="_blank" rel="noopener noreferrer" className="block group">
+              <div
+                key={screen}
+                className="flex-none w-[82vw] sm:w-[320px] md:w-[360px] snap-center"
+              >
+                <a
+                  href={screen}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block group"
+                >
                   <img
                     src={screen}
-                    alt={`Screen ${index + 1}`}
-                    className="w-full rounded-lg shadow-md group-hover:shadow-xl transition-shadow border border-slate-100"
+                    alt={`${data.title} screen ${index + 1}`}
+                    loading="lazy"
+                    className="w-full rounded-xl border border-hairline shadow-md group-hover:border-accent-cyan/40 transition-colors"
                   />
                 </a>
               </div>

@@ -1,58 +1,101 @@
 import React, { useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
 const BackgroundBlobs = () => {
-  // Mouse position state
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const prefersReducedMotion = useReducedMotion();
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
 
-  // Smooth spring animation for mouse movement
-  const springConfig = { damping: 20, stiffness: 300, mass: 1 }; // More aggressive snap
+  const springConfig = { damping: 24, stiffness: 220, mass: 1 };
 
-  // Create different spring values for parallax effect - INCREASED RANGES
-  const x1 = useSpring(useTransform(mouseX, [0, 1], [-400, 400]), springConfig);
-  const y1 = useSpring(useTransform(mouseY, [0, 1], [-400, 400]), springConfig);
+  const x1 = useSpring(useTransform(mouseX, [0, 1], [-280, 280]), springConfig);
+  const y1 = useSpring(useTransform(mouseY, [0, 1], [-220, 220]), springConfig);
 
-  const x2 = useSpring(useTransform(mouseX, [0, 1], [400, -400]), springConfig);
-  const y2 = useSpring(useTransform(mouseY, [0, 1], [400, -400]), springConfig);
+  const x2 = useSpring(useTransform(mouseX, [0, 1], [280, -280]), springConfig);
+  const y2 = useSpring(useTransform(mouseY, [0, 1], [220, -220]), springConfig);
 
-  const x3 = useSpring(useTransform(mouseX, [0, 1], [-250, 250]), springConfig);
-  const y3 = useSpring(useTransform(mouseY, [0, 1], [250, -250]), springConfig);
-
-  const x4 = useSpring(useTransform(mouseX, [0, 1], [250, -250]), springConfig);
-  const y4 = useSpring(useTransform(mouseY, [0, 1], [-250, 250]), springConfig);
+  const x3 = useSpring(useTransform(mouseX, [0, 1], [180, -180]), springConfig);
+  const y3 = useSpring(useTransform(mouseY, [0, 1], [-180, 180]), springConfig);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      const { clientX, clientY } = e;
-      const { innerWidth, innerHeight } = window;
-      // Normalize coordinates to 0-1
-      mouseX.set(clientX / innerWidth);
-      mouseY.set(clientY / innerHeight);
+    if (prefersReducedMotion) return;
+
+    const coarseQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+    let isTouchMode = coarseQuery.matches || navigator.maxTouchPoints > 0 && !window.matchMedia('(pointer: fine)').matches;
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tickAutoDrift = (now) => {
+      if (!isTouchMode) return;
+      const t = (now - startTime) / 1000;
+      // Slow, organic looping Lissajous path so blobs glide continuously on touch devices
+      mouseX.set(0.5 + Math.sin(t * 0.32) * 0.34 + Math.cos(t * 0.15) * 0.08);
+      mouseY.set(0.5 + Math.cos(t * 0.25) * 0.32 + Math.sin(t * 0.13) * 0.08);
+      rafId = requestAnimationFrame(tickAutoDrift);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+    const startAutoDrift = () => {
+      if (!rafId && isTouchMode) {
+        rafId = requestAnimationFrame(tickAutoDrift);
+      }
+    };
+
+    const stopAutoDrift = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    if (isTouchMode) {
+      startAutoDrift();
+    }
+
+    const handlePointerMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      if (isTouchMode) {
+        isTouchMode = false;
+        stopAutoDrift();
+      }
+      mouseX.set(e.clientX / window.innerWidth);
+      mouseY.set(e.clientY / window.innerHeight);
+    };
+
+    const handleMediaChange = (e) => {
+      isTouchMode = e.matches;
+      if (isTouchMode) {
+        startAutoDrift();
+      } else {
+        stopAutoDrift();
+      }
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    coarseQuery.addEventListener?.('change', handleMediaChange);
+
+    return () => {
+      stopAutoDrift();
+      window.removeEventListener('pointermove', handlePointerMove);
+      coarseQuery.removeEventListener?.('change', handleMediaChange);
+    };
+  }, [mouseX, mouseY, prefersReducedMotion]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 opacity-70">
-      {/* Blob 1 - Top Left (Bright Pink) */}
+    <div
+      aria-hidden="true"
+      className="hero-blobs absolute inset-0 overflow-hidden pointer-events-none z-0"
+    >
       <motion.div
-        style={{ x: x1, y: y1 }}
-        className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] bg-blue-500/30 rounded-full blur-3xl mix-blend-multiply"
+        style={prefersReducedMotion ? undefined : { x: x1, y: y1 }}
+        className="hero-blob absolute -top-[20%] -left-[10%] w-[68vw] h-[68vw] max-w-[900px] max-h-[900px] bg-blue-500/35 rounded-full blur-3xl"
       />
-
-      {/* Blob 2 - Top Right (Bright Purple) */}
       <motion.div
-        style={{ x: x2, y: y2 }}
-        className="absolute top-[10%] -right-[10%] w-[60vw] h-[60vw] bg-orange-500/30 rounded-full blur-3xl mix-blend-multiply"
+        style={prefersReducedMotion ? undefined : { x: x2, y: y2 }}
+        className="hero-blob absolute top-[8%] -right-[12%] w-[58vw] h-[58vw] max-w-[800px] max-h-[800px] bg-orange-500/30 rounded-full blur-3xl"
       />
-
-      {/* Blob 4 - Bottom Right (Bright Yellow) */}
       <motion.div
-        style={{ x: x4, y: y4 }}
-        className="absolute bottom-[10%] -right-[20%] w-[50vw] h-[50vw] bg-yellow-500/30 rounded-full blur-3xl mix-blend-multiply"
+        style={prefersReducedMotion ? undefined : { x: x3, y: y3 }}
+        className="hero-blob absolute -bottom-[12%] right-[5%] w-[48vw] h-[48vw] max-w-[680px] max-h-[680px] bg-amber-400/28 rounded-full blur-3xl"
       />
     </div>
   );

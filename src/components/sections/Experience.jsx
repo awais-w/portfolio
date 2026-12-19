@@ -1,355 +1,234 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, Calendar, ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
+import { experiences, earlierExperience } from '../../data/portfolioData';
 import BrandTicker from '../ui/BrandTicker';
 
-const ExperienceTile = ({ exp }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [showReadMore, setShowReadMore] = useState(false);
-  const contentRef = useRef(null);
-
-  useEffect(() => {
-    const checkHeight = () => {
-      if (contentRef.current) {
-        setShowReadMore(contentRef.current.scrollHeight > 300);
-      }
-    };
-
-    // Initial check
-    checkHeight();
-
-    // Observe resize events
-    const observer = new ResizeObserver(checkHeight);
-    if (contentRef.current) {
-      observer.observe(contentRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [exp.desc]);
-
-  return (
-    <div
-      className="backdrop-blur-md border-4 p-8 rounded-3xl shadow-sm hover:shadow-lg transition-all group relative overflow-hidden"
-      style={{
-        borderColor: exp.color,
-        background: `linear-gradient(145deg, rgba(255,255,255,0.6) 0%, ${exp.color}15 100%)`
-      }}
-    >
-      {/* Header: Date & Logo (Mobile Only) */}
-      <div className="md:hidden flex flex-col items-start gap-3 mb-6">
-        <span className="text-sm text-slate-500 font-bold bg-white/50 px-3 py-1 rounded-full border border-white/40">{exp.period}</span>
-        {exp.logo && (
-          exp.url ? (
-            <a href={exp.url} target="_blank" rel="noopener noreferrer" className="block p-2 transition-all hover:scale-105 opacity-90 hover:opacity-100 cursor-pointer">
-              <img src={exp.logo} alt={exp.company} className="w-64 h-auto object-contain" style={{ maxHeight: exp.company === 'BPP University' ? '100px' : 'none' }} />
-            </a>
-          ) : (
-            <div className="p-2">
-              <img src={exp.logo} alt={exp.company} className="w-32 h-auto object-contain opacity-80" style={{ maxHeight: exp.company === 'BPP University' ? '100px' : 'none' }} />
-            </div>
-          )
-        )}
-      </div>
-
-      <h3 className="text-2xl font-light text-slate-900 mb-2">{exp.company}</h3>
-      <div className="flex items-center gap-2 text-blue-600 font-medium mb-6">
-        <Briefcase size={16} />
-        <span>{exp.role}</span>
-      </div>
-
-      <div
-        ref={contentRef}
-        className={`relative transition-all duration-500 ease-in-out ${!isExpanded ? 'max-h-[300px] overflow-hidden' : 'max-h-[2000px]'}`}
-        style={{
-          maskImage: !isExpanded && showReadMore ? 'linear-gradient(to bottom, black 50%, transparent 100%)' : 'none',
-          WebkitMaskImage: !isExpanded && showReadMore ? 'linear-gradient(to bottom, black 50%, transparent 100%)' : 'none'
-        }}
-      >
-        {Array.isArray(exp.desc) ? (
-          <ul className="space-y-3">
-            {exp.desc.map((item, i) => (
-              <li key={i} className="text-slate-600 text-sm leading-relaxed flex items-start gap-3">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div
-            className="text-slate-600 text-sm leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: exp.desc }}
-          />
-        )}
-      </div>
-
-      {showReadMore && (
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-4 flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700 transition-colors text-sm cursor-pointer"
-        >
-          {isExpanded ? (
-            <>
-              Read Less <ChevronUp size={16} />
-            </>
-          ) : (
-            <>
-              Read More <ChevronDown size={16} />
-            </>
-          )}
-        </button>
-      )}
-    </div>
-  );
-};
+const EASE = [0.22, 1, 0.36, 1];
 
 const Experience = () => {
-  const experiences = [
-    {
-      company: "Dunnhumby",
-      role: "Design Manager – Design System",
-      period: "Jul 2024 – Present",
-      logo: "/images/logos/dunnhumby.png",
-      color: "#003A5D",
-      url: "https://www.dunnhumby.com/",
-      desc: `<p>Dunnhumby is a global leader in customer data science, empowering businesses everywhere to compete and thrive in the modern data-driven economy.</p>
-      <br/><p>
-  Leading the strategy, governance and delivery of Dunnhumby’s enterprise <strong>design system</strong>. 
-  Managing designers and engineers contributing to the system. Defined scalable <strong>token architecture</strong> supporting multi-brand, theming and localisation. Delivered <strong>WCAG AA compliant foundations</strong> across colour, typography, spacing and components. Established <strong>governance model</strong>, contribution workflow and <strong>release pipeline</strong>. Pioneered <strong>AI-driven research</strong> and workflows, utilizing <strong>MCP tools</strong> and <strong>skills.md files</strong> to extract context from design and generate production-ready code with design tokens intact. Partnering with product, engineering and content teams to drive adoption across the business.
-</p>`
-    },
-    {
-      company: "BPP University",
-      role: "Design System Lead (Contract)",
-      period: "Jan 2024 – Jun 2024",
-      logo: "/images/logos/bpp.png",
-      color: "#182046",
-      url: "https://www.bpp.com",
-      desc: `<p>BPP University is a private university in the UK, dedicated to business and the professions.</p>
-      <br/><p>
-  Led the evolution of Scholar, BPP’s <strong>design system</strong>. Introduced structured <strong>token architecture</strong> and improved Figma library foundations. Conducted <strong>accessibility audits</strong> and aligned patterns to <strong>WCAG standards</strong>. Strengthened <strong>design-to-development consistency</strong>. Established <strong>governance guidance</strong> for system adoption across product teams.
-</p>`
-    },
-    {
-      company: "Alchemy Global Solutions",
-      role: "Senior Product Designer / Front-End Engineer",
-      period: "Jul 2023 – Jan 2024",
-      logo: "/images/logos/alchemy.svg",
-      color: "#FC400B",
-      url: "https://www.alchemyglobalsolutions.com/",
-      desc: `<p>Alchemy Global Solutions is an international business providing circular economy solutions for the technology industry.</p>
-      <br/><p>
-  Worked as a designer-developer on OneTouch, an internal warehouse operations app used to inspect, connect and grade devices. Designed complete <strong>UX flows</strong> and <strong>UI patterns</strong>. Built front-end using <strong>React, Redux Toolkit</strong> and <strong>Styled Components</strong>. Used MUI initially, then identified the need for a centralised system.</p>
-  <br/><p><strong>Initiated & Led: Vulcan Design System</strong><br/>
-  Founded and led development of Vulcan – Alchemy’s internal design system. Designed in <strong>Figma</strong> and developed in <strong>React + Storybook</strong>. Tokenised foundations supporting multi-brand theming. Embedded accessibility and localisation at foundation level. Defined <strong>component APIs</strong> and documentation standards.
-</p>`
-    },
-    {
-      company: "Fold7",
-      role: "Senior Design System Designer (Contract)",
-      period: "Apr 2023 – Jul 2023",
-      logo: "/images/logos/fold7.svg",
-      color: "#000000",
-      url: "https://fold7.com",
-      desc: `<p>Fold7 is an independent creative advertising agency based in London.</p>
-      <br/><p>
-  Contracted to build a <strong>multi-brand design system</strong> for IWG workspace brands including Regus, Signature, Spaces, and HQ. Designed a single scalable design system serving multiple brands.</p>
-  <br/><p><strong>Highlights:</strong><br/>
-  Built multi-brand <strong>token architecture</strong> using <strong>Tokens Studio</strong>. Tokens hosted and version-controlled via <strong>GitHub</strong>. Designed scalable UI kit in <strong>Figma</strong>. Enabled brand switching through token-driven foundations. Established consistent <strong>component patterns</strong> across all workspace brands. This was a true enterprise multi-brand system — not separate libraries pretending to be unified.
-</p>`
-    },
-    {
-      company: "British Gas",
-      role: "Design System Lead",
-      period: "Nov 2021 - Mar 2023",
-      logo: "/images/logos/britishgas.png",
-      color: "#0099FF",
-      url: "https://www.britishgas.co.uk/",
-      desc: `<p>British Gas is one of the UK's largest energy suppliers, serving millions of households with gas, electricity, and home services.</p>
-      <br/><p>
-  As <strong>Design System Lead</strong>, I established the foundations of a scalable, multi-brand 
-  <strong>Design System</strong> across the organisation. My work involved building 
-  <strong>Design Ops</strong> practices, defining <strong>workflow standards</strong>, and creating 
-  <strong>robust governance</strong> to align design and engineering teams. I led the 
-  <strong>setup and maintenance of UI kits</strong> for multiple brands, mentored designers through 
-  <strong>workshops and training</strong>, and introduced 
-  <strong>streamlined collaboration processes</strong> that improved delivery quality. I also 
-  contributed to <strong>user research</strong>, <strong>testing</strong>, and 
-  <strong>Figma plugin development</strong>, ensuring the system supported both efficiency and 
-  real-world product needs.
-</p>`
-    },
-    {
-      company: "Autodesk",
-      role: "Senior UX/UI Designer",
-      period: "Apr 2021 - Nov 2021",
-      logo: "/images/logos/autodesk.png",
-      color: "#000000",
-      url: "https://www.autodesk.co.uk/bim-360/",
-      desc: `<p>Autodesk is a global leader in software for architecture, engineering, construction, manufacturing, media, and entertainment.</p>
-      <br/><p>
-  As a <strong>Senior UX/UI Designer</strong>, I focused on solving complex problems for cloud-based 
-  <strong>SaaS construction management products</strong>. My role involved extensive 
-  <strong>ideation, exploration, wireframing, and prototyping</strong> to simplify intricate workflows through effective 
-  <strong>UX mapping</strong>. I established a <strong>bespoke wireframe library</strong> and file structure templates to improve consistency and efficiency. Additionally, I played a key role in 
-  <strong>mentoring the team</strong> on best practices for using <strong>Figma</strong> as a primary design and prototyping tool.
-</p>`
-    },
-    {
-      company: "Sainsbury's / Argos",
-      role: "Lead UX/UI Designer / UI Developer",
-      period: "Mar 2019 - Apr 2021",
-      logo: "/images/logos/sainsburys.png",
-      color: "#FF8200",
-      url: "https://www.sainsburys.co.uk",
-      desc: `<p>Sainsbury's is one of the UK's leading supermarkets, and Argos is a prominent catalogue retailer, together serving millions of customers.</p>
-      <br/><p>
-  As a <strong>Lead UX/UI Designer & UI Developer</strong>, I was the sole designer for an internal 
-  <strong>Call Centre Application</strong> used by agents to support customers. I conducted 
-  <strong>user research</strong> and business requirement gathering to produce 
-  <strong>optimized prototypes</strong> that delivered tangible business value. I developed an 
-  <strong>agent-facing UI design system</strong> and provided front-end expertise using 
-  <strong>React JS, TypeScript, and Redux</strong>, taking ownership of components in 
-  <strong>Storybook</strong>. My role bridged the gap between design and development, working closely with Product Owners to ensure 
-  <strong>build feasibility</strong> and efficient delivery.
-</p>`
-    },
-    {
-      company: "Semantic Integration",
-      role: "Lead UX/UI Designer",
-      period: "Jan 2019 - Feb 2019",
-      logo: "/images/logos/si.png",
-      color: "#B1B1B1",
-      url: null,
-      desc: `<p>Semantic Integration is a data-driven solutions and consulting agency working with high-profile clients like Pearson.</p>
-      <br/><p>
-  As a <strong>Lead UX/UI Designer</strong>, I was brought in for a specialized project at Pearson to enhance an internal 
-  <strong>asset management application</strong>. I conducted <strong>user research</strong> and translated business requirements into 
-  <strong>wireframes</strong> and highly interactive <strong>prototypes</strong> using <strong>Axure RP</strong>. Through rigorous 
-  <strong>user testing sessions</strong>, I delivered an optimized solution that aligned user needs with business goals.
-</p>`
-    },
-    {
-      company: "Affinion International",
-      role: "Lead UI-UX Designer / Front-End Developer",
-      period: "Jul 2014 - Nov 2018",
-      logo: "/images/logos/affinion.png",
-      color: "#1C4890",
-      url: null,
-      desc: `<p>Affinion International is a global leader in customer engagement and loyalty programs, partnering with major brands.</p>
-      <br/><p>
-  As a <strong>Lead UI/UX Designer & Front-End Developer</strong>, I led the design and development of key 
-  <strong>FinTech projects</strong>. I defined <strong>UX strategies</strong>, created high-fidelity visual creatives, and built 
-  <strong>interactive click-through prototypes</strong>. I delivered polished, <strong>pixel-perfect UIs</strong> while mentoring junior designers. On the technical side, I developed front-end interfaces using 
-  <strong>modern web technologies</strong>, integrating with <strong>REST APIs</strong> and managing complex application state.
-</p>`
-    },
-    {
-      company: "Superdrug",
-      role: "Front-end Developer / UI Designer",
-      period: "Jul 2012 - Jul 2014",
-      logo: "/images/logos/superdrug.png",
-      color: "#FF69B4",
-      url: "https://www.superdrug.com",
-      desc: `<p>Superdrug is one of the UK's largest health and beauty retailers.</p>
-      <br/><p>
-  As a <strong>Front-end Developer & UI Designer</strong>, I played a pivotal role in building Superdrug's new website from scratch for both desktop and mobile. I led the 
-  <strong>front-end development</strong>, translating <strong>wireframes and UI designs</strong> into functional, responsive interfaces. My tech stack included 
-  <strong>HTML, CSS, XML, jQuery, and JSON</strong>, ensuring a seamless and accessible user experience.
-</p>`
-    },
-    {
-      company: "Coral",
-      role: "Visual Designer",
-      period: "May 2012 - Jun 2012",
-      logo: "/images/logos/coral.png",
-      color: "#004595",
-      url: "http://www.coral.co.uk",
-      desc: `<p>Coral is a leading European betting and gaming company with a strong market presence.</p>
-      <br/><p>
-  As a <strong>Visual Designer</strong>, I produced <strong>high-end graphics</strong> for various business divisions. My work primarily focused on creating engaging 
-  <strong>gaming banners</strong>, combining static designs with <strong>animated Flash elements</strong> to drive user engagement and support marketing campaigns.
-</p>`
-    },
-    {
-      company: "Kaplan International",
-      role: "UI Designer/Developer",
-      period: "Aug 2010 - Apr 2012",
-      logo: "/images/logos/kaplan.png",
-      color: "#46166B",
-      url: "http://www.kaplaninternational.com",
-      desc: `<p>Kaplan is a premier provider of educational services for individuals, schools, and businesses worldwide.</p>
-      <br/><p>
-  As a <strong>UI Designer/Developer</strong>, I was responsible for the full lifecycle of web projects, from 
-  <strong>designing concepts</strong> to coding responsive pages using <strong>HTML5, CSS3, and jQuery</strong>. I ensured strict 
-  <strong>cross-browser optimization</strong> and conducted testing on Litmus. I also designed and developed 
-  <strong>email campaigns</strong> using platforms like Dotmailer and Cheetahmail.
-</p>`
-    }
-  ];
+  const [showEarlier, setShowEarlier] = useState(false);
+  const timelineRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 65%']
+  });
+
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001
+  });
 
   return (
-    <section id="experience" className="py-20 relative">
+    <section id="experience" className="border-t border-hairline relative">
       <BrandTicker />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-thin text-slate-900">Experience</h2>
-          <p className="mt-4 text-slate-600 max-w-2xl mx-auto text-lg">
-            My professional journey across various industries and roles
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-28">
+        <div className="max-w-2xl mb-12 sm:mb-16 lg:mb-20">
+          <span className="text-xs font-mono uppercase tracking-wider text-accent-cyan block mb-2.5 sm:mb-3">
+            Career Timeline
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-ink">
+            15+ years shaping enterprise design systems &amp; product engineering
+          </h2>
+          <p className="mt-3.5 sm:mt-4 text-sm sm:text-base text-ink-secondary leading-relaxed">
+            A progression from front-end engineering and product design to leading multi-brand enterprise design systems and AI-native workflows.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="max-w-6xl mx-auto relative">
-          {/* Vertical Line */}
-          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-1 bg-blue-200/80" />
+        {/* Scroll-Animated Vertical Timeline (left rail on mobile & tablet, alternating spine on desktop lg+) */}
+        <div ref={timelineRef} className="relative">
+          {/* Base rail */}
+          <div
+            aria-hidden="true"
+            className="absolute left-3 sm:left-4 lg:left-1/2 lg:-translate-x-1/2 top-2 bottom-2 w-px bg-hairline"
+          />
 
-          <div className="space-y-12 md:space-y-0">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`relative flex flex-col md:flex-row gap-8 items-center md:-mb-8 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                  }`}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-[-6px] md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-md z-10 mt-8 md:mt-0 ring-4 ring-blue-100" />
+          {/* Scroll-driven luminous progress rail */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
+            className="absolute left-3 sm:left-4 lg:left-1/2 lg:-translate-x-1/2 top-2 bottom-2 w-[2px] bg-gradient-to-b from-accent-cyan via-accent to-indigo-500 shadow-[0_0_16px_rgba(56,189,248,0.5)]"
+          />
 
-                {/* Date/Logo Side (Desktop) */}
-                <div className={`hidden md:flex w-1/2 ${index % 2 === 0 ? 'justify-start pl-12' : 'justify-end pr-12'
-                  }`}>
-                  <div className="flex flex-col gap-2 items-center">
-                    <span className="text-slate-500 font-bold bg-white/50 px-4 py-1.5 rounded-full text-sm backdrop-blur-sm shadow-sm border border-white/40">
-                      {exp.period}
-                    </span>
+          <ol className="space-y-8 sm:space-y-10 lg:space-y-14">
+            {experiences.map((exp, idx) => {
+              const isEven = idx % 2 === 0;
+              return (
+                <motion.li
+                  key={exp.company}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.14 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                  className="relative grid lg:grid-cols-2 gap-4 sm:gap-5 lg:gap-12 items-start pl-9 sm:pl-12 lg:pl-0"
+                >
+                  {/* Milestone Node on the Spine */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-3 sm:left-4 lg:left-1/2 -translate-x-1/2 top-5 lg:top-6 z-10 flex items-center justify-center"
+                  >
+                    {exp.isCurrent && (
+                      <span className="animate-ping absolute w-6 h-6 rounded-full bg-accent-cyan/40" />
+                    )}
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border-2 border-canvas shadow-[0_0_12px_rgba(56,189,248,0.45)]"
+                      style={{ backgroundColor: exp.color || '#38BDF8' }}
+                    />
+                  </div>
+
+                  {/* Date & Brand Side */}
+                  <div
+                    className={`flex flex-wrap lg:flex-col items-center justify-between lg:justify-start gap-2.5 sm:gap-3 lg:pt-3 ${
+                      isEven
+                        ? 'lg:items-end lg:text-right lg:pr-4'
+                        : 'lg:order-2 lg:items-start lg:text-left lg:pl-4'
+                    }`}
+                  >
+                    <div className="flex flex-col gap-1.5 lg:items-inherit">
+                      <div className={`inline-flex flex-wrap items-center gap-2 ${isEven ? 'lg:justify-end' : ''}`}>
+                        <span className="px-3 py-1 rounded-full bg-pill border border-hairline text-xs font-mono text-ink">
+                          {exp.period}
+                        </span>
+                        {exp.isCurrent && (
+                          <span className="status-badge px-2.5 py-1 rounded-full text-[11px] font-mono">
+                            Current
+                          </span>
+                        )}
+                      </div>
+
+                      <div className={`flex items-center gap-1.5 text-xs font-mono text-ink-muted ${isEven ? 'lg:justify-end' : ''}`}>
+                        <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{exp.location}</span>
+                      </div>
+                    </div>
+
                     {exp.logo && (
-                      exp.url ? (
-                        <a href={exp.url} target="_blank" rel="noopener noreferrer" className="block p-2 transition-all hover:scale-105 opacity-90 hover:opacity-100 cursor-pointer">
-                          <img src={exp.logo} alt={exp.company} className="w-64 h-auto object-contain" style={{ maxHeight: exp.company === 'BPP University' ? '100px' : 'none' }} />
-                        </a>
-                      ) : (
-                        <div className="p-2">
-                          <img src={exp.logo} alt={exp.company} className="w-64 h-auto object-contain opacity-80" style={{ maxHeight: exp.company === 'BPP University' ? '100px' : 'none' }} />
-                        </div>
-                      )
+                      <div className="inline-flex items-center px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-white border border-black/10 shadow-xs w-fit">
+                        <img
+                          src={exp.logo}
+                          alt={exp.company}
+                          className="h-8 sm:h-9 lg:h-10 max-w-[145px] sm:max-w-[175px] lg:max-w-[195px] w-auto object-contain"
+                        />
+                      </div>
                     )}
                   </div>
-                </div>
-                {/* Content Side */}
-                <div className={`w-full md:w-1/2 pl-8 md:pl-0 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'
-                  }`}>
-                  <ExperienceTile exp={exp} />
-                </div>
+
+                  {/* Role Card Side */}
+                  <div className={isEven ? 'lg:pl-4' : 'lg:order-1 lg:pr-4'}>
+                    <div className="studio-card rounded-2xl p-5 sm:p-6 md:p-7 relative overflow-hidden transition-all duration-300">
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-[2px] opacity-85"
+                        style={{
+                          background: `linear-gradient(90deg, ${exp.color || '#38BDF8'}, transparent 75%)`
+                        }}
+                      />
+
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                        <h3 className="text-lg sm:text-xl font-semibold text-ink tracking-tight">
+                          {exp.role}
+                        </h3>
+                        {exp.url ? (
+                          <a
+                            href={exp.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-mono text-accent-cyan hover:underline"
+                          >
+                            <span>{exp.company}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span className="text-xs font-mono text-ink-secondary">
+                            {exp.company}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-sm text-ink-secondary leading-relaxed mb-4">
+                        {exp.summary}
+                      </p>
+
+                      <ul className="space-y-2.5">
+                        {exp.highlights.map((item) => (
+                          <li
+                            key={item.slice(0, 24)}
+                            className="flex items-start gap-2.5 text-sm text-ink-secondary leading-relaxed"
+                          >
+                            <span
+                              className="mt-2 w-1.5 h-1.5 rounded-full shrink-0"
+                              style={{ backgroundColor: exp.color || '#38BDF8' }}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* Earlier Experience (2010–2019) */}
+        <div className="mt-12 sm:mt-14 flex flex-col items-center">
+          <button
+            type="button"
+            onClick={() => setShowEarlier((prev) => !prev)}
+            aria-expanded={showEarlier}
+            aria-controls="earlier-experience-panel"
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-sm font-medium text-ink bg-pill border border-hairline rounded-full hover:border-accent-cyan/50 hover:bg-pill-hover transition-colors cursor-pointer"
+          >
+            <span>Earlier Experience (2010 – 2019)</span>
+            <ChevronDown
+              className={`w-4 h-4 text-accent-cyan transition-transform duration-200 ${
+                showEarlier ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          <AnimatePresence initial={false}>
+            {showEarlier && (
+              <motion.div
+                id="earlier-experience-panel"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.32, ease: EASE }}
+                className="w-full overflow-hidden"
+              >
+                <ol className="mt-6 sm:mt-8 grid md:grid-cols-2 gap-4">
+                  {earlierExperience.map((item) => (
+                    <li
+                      key={item.company}
+                      className="studio-card rounded-2xl p-5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                        <h3 className="text-base font-semibold text-ink">
+                          {item.company}
+                        </h3>
+                        <span className="text-xs font-mono text-ink-muted shrink-0">
+                          {item.period}
+                        </span>
+                      </div>
+                      <p className="text-xs font-mono text-accent-cyan mb-2.5">
+                        {item.role} · {item.location}
+                      </p>
+                      <p className="text-sm text-ink-secondary leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               </motion.div>
-            ))}
-          </div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>
