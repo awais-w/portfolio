@@ -145,13 +145,15 @@ const Hero = () => {
                 className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5"
               >
                 {heroMetrics.map((metric) => (
-                  <div key={metric.label} className="space-y-1">
-                    <dd className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
-                      {metric.value}
-                    </dd>
-                    <dt className="text-[11px] font-mono uppercase tracking-wider text-accent-cyan">
-                      {metric.label}
-                    </dt>
+                  <div key={metric.label} className="flex flex-col gap-1">
+                    <div className="flex flex-col-reverse gap-1">
+                      <dt className="text-[11px] font-mono uppercase tracking-wider text-accent-cyan">
+                        {metric.label}
+                      </dt>
+                      <dd className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+                        {metric.value}
+                      </dd>
+                    </div>
                     <p className="text-[11px] sm:text-xs text-ink-muted leading-snug">
                       {metric.detail}
                     </p>

@@ -80,12 +80,12 @@ const ProjectModal = ({ project, onClose }) => {
               <p className="text-[11px] sm:text-xs font-mono text-accent-cyan truncate">
                 {project.client} · {project.year}
               </p>
-              <h1
+              <h2
                 id={titleId}
                 className="text-base sm:text-lg md:text-xl font-semibold text-ink truncate"
               >
                 {project.title}
-              </h1>
+              </h2>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -172,17 +172,17 @@ const ProjectModal = ({ project, onClose }) => {
 
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
-                      <h2 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
                         Overview
-                      </h2>
+                      </h3>
                       <p className="text-base text-ink-secondary leading-relaxed">
                         {project.caseStudy.overview}
                       </p>
                     </div>
                     <div>
-                      <h2 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
                         Challenge
-                      </h2>
+                      </h3>
                       <p className="text-base text-ink-secondary leading-relaxed">
                         {project.caseStudy.challenge}
                       </p>
@@ -190,9 +190,9 @@ const ProjectModal = ({ project, onClose }) => {
                   </div>
 
                   <div className="p-6 md:p-8 studio-card rounded-2xl">
-                    <h2 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-5">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-5">
                       Key Outcomes &amp; Architecture
-                    </h2>
+                    </h3>
                     <ul className="space-y-3.5">
                       {project.caseStudy.outcomes.map((outcome) => (
                         <li
@@ -210,9 +210,9 @@ const ProjectModal = ({ project, onClose }) => {
                   </div>
 
                   <div>
-                    <h2 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">
                       Tools &amp; Stack
-                    </h2>
+                    </h3>
                     <div className="flex flex-wrap gap-2">
                       {project.tools.map((tool) => (
                         <span

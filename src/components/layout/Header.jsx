@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { profile } from '../../data/portfolioData';
@@ -16,6 +16,7 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const mobileMenuButtonRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +53,10 @@ const Header = () => {
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        mobileMenuButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -191,6 +195,7 @@ const Header = () => {
         <div className="md:hidden flex items-center gap-1.5">
           <ThemeToggle />
           <button
+            ref={mobileMenuButtonRef}
             type="button"
             className="inline-flex items-center justify-center w-11 h-11 rounded-full text-ink hover:bg-pill transition-colors cursor-pointer"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}

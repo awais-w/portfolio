@@ -14,6 +14,7 @@ const BrandTicker = () => {
 
         <button
           type="button"
+          aria-pressed={isPaused}
           onClick={() => setIsPaused((prev) => !prev)}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-mono text-ink-secondary bg-pill border border-hairline rounded-full hover:bg-pill-hover hover:text-ink transition-colors cursor-pointer"
         >
