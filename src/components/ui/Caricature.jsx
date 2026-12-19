@@ -600,52 +600,58 @@ const Caricature = ({ className = '' }) => {
               sim.trail = [];
 
               // Synchronized whole-arm upward launch impulse (shoulder initiates, forearm whips cleanly in sync)
-              sim.shoulderDeg.vel += 68;
-              sim.forearmDeg.vel += 92;
-              sim.torsoTilt.vel += 2.0;
-              sim.torsoSquash.vel -= 6.5;
-              sim.clothSway.vel += 5.5;
-              sim.headTilt.vel -= 9;
+              sim.shoulderDeg.vel += 58;
+              sim.forearmDeg.vel += 78;
+              sim.torsoTilt.vel += 1.6;
+              sim.torsoSquash.vel -= 5.0;
+              sim.clothSway.vel += 4.2;
+              sim.headTilt.vel -= 6.5;
 
               const launchFK = computeArmFK(sim.shoulderDeg.val, sim.forearmDeg.val, breath);
               const totalArmDeg = sim.shoulderDeg.val + sim.forearmDeg.val;
+              const LAUNCH_VY = -450;
+              const GRAVITY = 730;
+              // Exact 360° flip matched to parabolic flight duration so landing aligns seamlessly with rest angle
+              const estFlightTime = (2 * Math.abs(LAUNCH_VY)) / GRAVITY;
 
               sim.propX = launchFK.palmWX;
               sim.propY = launchFK.palmWY;
               sim.propVx = -9;
-              sim.propVy = -450;
+              sim.propVy = LAUNCH_VY;
               sim.propRot = 14 + totalArmDeg;
-              sim.propVRot = 305;
-              sim.propScaleX = 0.9;
-              sim.propScaleY = 1.12;
+              sim.propVRot = 360 / estFlightTime;
             }
           } else if (sim.phase === 'FLIGHT') {
-            if (sim.phaseTimer < 0.23) {
+            if (sim.phaseTimer < 0.24) {
               // Full whole-arm follow-through lifting smoothly from shoulder through cuff to hand
-              shoulderTarget = 6.8;
-              forearmTarget = 8.0;
-              torsoTiltTarget = 0.45;
-              torsoSquashTarget = -0.65;
-              clothTarget = 0.9;
-              headTarget = -2.2;
+              shoulderTarget = 6.4;
+              forearmTarget = 7.6;
+              torsoTiltTarget = 0.42;
+              torsoSquashTarget = -0.58;
+              clothTarget = 0.8;
+              headTarget = -2.0;
             } else {
-              // Relaxed mid-flight ready pose waiting for the catch
-              shoulderTarget = 1.3;
-              forearmTarget = 1.6;
-              torsoTiltTarget = 0.1;
-              torsoSquashTarget = 0;
-              clothTarget = 0.15;
-              headTarget = -1.4;
+              // Smoothly settle into a ready catch pose matching the start of CATCH deceleration
+              const readyBlend = smoothstep(0.24, 0.85, sim.phaseTimer);
+              shoulderTarget = 6.4 * (1 - readyBlend) + 0.8 * readyBlend;
+              forearmTarget = 7.6 * (1 - readyBlend) + 1.0 * readyBlend;
+              torsoTiltTarget = 0.42 * (1 - readyBlend) + 0.05 * readyBlend;
+              torsoSquashTarget = -0.58 * (1 - readyBlend);
+              clothTarget = 0.8 * (1 - readyBlend) + 0.08 * readyBlend;
+              headTarget = -2.0 * (1 - readyBlend) - 0.8 * readyBlend;
             }
           } else if (sim.phase === 'CATCH') {
-            shoulderTarget = sim.phaseTimer < 0.18 ? -3.4 : 0;
-            forearmTarget = sim.phaseTimer < 0.18 ? -4.4 : 0;
-            torsoTiltTarget = sim.phaseTimer < 0.18 ? -0.35 : 0;
-            torsoSquashTarget = sim.phaseTimer < 0.18 ? 0.9 : 0;
-            clothTarget = sim.phaseTimer < 0.22 ? -0.75 : 0;
-            headTarget = sim.phaseTimer < 0.2 ? 1.1 : 0;
+            // Smooth bell-shaped cushion wave that begins and ends at zero (no abrupt step back to IDLE!)
+            const p = Math.min(1, sim.phaseTimer / 0.56);
+            const cushion = Math.sin(Math.PI * Math.pow(p, 0.72));
+            shoulderTarget = -2.8 * cushion + breath * 0.42 * p;
+            forearmTarget = -3.6 * cushion + breath * 0.42 * p;
+            torsoTiltTarget = -0.28 * cushion;
+            torsoSquashTarget = 0.65 * cushion;
+            clothTarget = -0.55 * cushion;
+            headTarget = 0.85 * cushion + breath * 0.35 * p;
 
-            if (sim.phaseTimer >= 0.48) {
+            if (sim.phaseTimer >= 0.56) {
               sim.phase = 'IDLE';
               sim.phaseTimer = 0;
             }
@@ -755,17 +761,19 @@ const Caricature = ({ className = '' }) => {
             sim.propY = catchY;
             sim.propVx = 0;
             sim.propVy = 0;
-            sim.propRot = 14 + totalArmDeg;
-            sim.propScaleX = 1.09;
-            sim.propScaleY = 0.92;
 
-            // Synchronized whole-arm catch absorption (both shoulder & forearm cushion the weight!)
-            sim.shoulderDeg.vel -= 55;
-            sim.forearmDeg.vel -= 85;
-            sim.torsoSquash.vel += 10;
-            sim.torsoTilt.vel -= 1.4;
-            sim.clothSway.vel -= 6.5;
-            sim.headTilt.vel += 8;
+            // Normalize rotation via shortest angular distance so the card NEVER snaps on landing
+            const restRot = 14 + totalArmDeg;
+            const deltaRot = ((((sim.propRot - restRot) % 360) + 540) % 360) - 180;
+            sim.propRot = restRot + deltaRot;
+
+            // Gentle, cushioned catch absorption (smooth hand deceleration, zero jerk!)
+            sim.shoulderDeg.vel -= 24;
+            sim.forearmDeg.vel -= 38;
+            sim.torsoSquash.vel += 4.5;
+            sim.torsoTilt.vel -= 0.7;
+            sim.clothSway.vel -= 3.0;
+            sim.headTilt.vel += 3.5;
             sim.catchBurst = 1.0;
 
             sim.phase = 'CATCH';
@@ -776,10 +784,19 @@ const Caricature = ({ className = '' }) => {
           sim.propX = palmWX;
           sim.propY = palmWY;
           const restRot = 14 + totalArmDeg;
-          sim.propRot += (restRot - sim.propRot) * Math.min(1, dt * 16);
-          const anticSquash = sim.phase === 'ANTICIPATION' ? 0.035 : 0;
-          sim.propScaleX += (1 + anticSquash - sim.propScaleX) * Math.min(1, dt * 14);
-          sim.propScaleY += (1 - anticSquash - sim.propScaleY) * Math.min(1, dt * 14);
+          sim.propRot += (restRot - sim.propRot) * Math.min(1, dt * 12);
+
+          // Smooth bell-shaped squash during catch & anticipation (no sudden pop on landing frame)
+          let squash = 0;
+          if (sim.phase === 'CATCH') {
+            const p = Math.min(1, sim.phaseTimer / 0.28);
+            squash = Math.sin(Math.PI * p) * 0.055;
+          } else if (sim.phase === 'ANTICIPATION') {
+            const p = Math.min(1, sim.phaseTimer / 0.25);
+            squash = Math.sin(Math.PI * p) * 0.032;
+          }
+          sim.propScaleX += (1 + squash - sim.propScaleX) * Math.min(1, dt * 14);
+          sim.propScaleY += (1 - squash - sim.propScaleY) * Math.min(1, dt * 14);
         }
 
         // Smoothly age and dissolve existing trail samples (never abruptly disappears!)
