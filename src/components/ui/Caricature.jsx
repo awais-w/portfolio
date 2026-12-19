@@ -476,6 +476,7 @@ const Caricature = ({ className = '' }) => {
     const sim = simRef.current;
     let rafId = 0;
     let observer = null;
+    let cleanupScroll = null;
     let cancelled = false;
 
     const loadImg = (src) =>
@@ -570,7 +571,7 @@ const Caricature = ({ className = '' }) => {
       };
 
       const renderFrame = (now) => {
-        if (cancelled || !isVisible) {
+        if (cancelled || !isVisible || isScrolling) {
           rafId = 0;
           return;
         }
@@ -982,35 +983,72 @@ const Caricature = ({ className = '' }) => {
         ctx.drawImage(sim.handFrontImg, -CUFF_LOCAL_X, -CUFF_LOCAL_Y, BODY_W, BODY_H);
         ctx.restore();
 
-        if (!prefersReducedMotion && isVisible) {
+        if (!prefersReducedMotion && isVisible && !isScrolling) {
           rafId = requestAnimationFrame(renderFrame);
         } else {
           rafId = 0;
         }
       };
 
-      // Pause the 60fps canvas animation automatically when scrolled offscreen so scrolling below the Hero is 100% silky smooth
+      // Pause the 60fps canvas animation both when scrolled offscreen AND while actively scrolling
+      // (keeps the current frame static on screen with zero GPU texture uploads during scroll, then resumes smoothly!)
       let isVisible = true;
+      let isScrolling = false;
+      let scrollResumeTimer = 0;
+
+      const resumeIfReady = () => {
+        if (isVisible && !isScrolling && !prefersReducedMotion && !rafId && !cancelled) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      };
+
+      const pauseNow = () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      };
+
+      const handleScroll = () => {
+        if (!isScrolling) {
+          isScrolling = true;
+          pauseNow();
+        }
+        if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
+        scrollResumeTimer = window.setTimeout(() => {
+          scrollResumeTimer = 0;
+          isScrolling = false;
+          resumeIfReady();
+        }, 140);
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      cleanupScroll = () => {
+        window.removeEventListener('scroll', handleScroll);
+        if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
+      };
+
       observer = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !prefersReducedMotion && !rafId && !cancelled) {
-            lastTime = performance.now();
-            rafId = requestAnimationFrame(renderFrame);
-          } else if (!isVisible && rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = 0;
+          if (isVisible) {
+            resumeIfReady();
+          } else {
+            pauseNow();
           }
         },
         { rootMargin: '120px 0px' }
       );
       observer.observe(canvas);
 
+      // Render first frame immediately, then loop only when visible & idle
       rafId = requestAnimationFrame(renderFrame);
     });
 
     return () => {
       cancelled = true;
+      if (cleanupScroll) cleanupScroll();
       if (observer) observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
