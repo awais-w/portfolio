@@ -17,6 +17,7 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const mobileMenuButtonRef = useRef(null);
+  const clickLockUntilRef = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,26 +29,71 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
+    const computeActiveSection = () => {
+      // Ignore intermediate scroll events while a nav click smooth-scrolls to its target
+      if (Date.now() < clickLockUntilRef.current) return;
 
-    if (!sections.length) return;
+      const heroEl = document.getElementById('home');
+      const headerHeight = 80;
+      const activationLine = headerHeight + Math.min(200, window.innerHeight * 0.25);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveSection(visible[0].target.id);
+      // Clear active underline whenever user is in the Hero section
+      if (heroEl) {
+        const heroRect = heroEl.getBoundingClientRect();
+        if (heroRect.bottom > activationLine) {
+          setActiveSection('');
+          return;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
-    );
+      } else if (window.scrollY < 160) {
+        setActiveSection('');
+        return;
+      }
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      // Highlight Contact when scrolled to the very bottom of the page
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      // Evaluate sections in ACTUAL document order (top to bottom) so nav order can never cause mismatches
+      const sections = navItems
+        .map((item) => document.getElementById(item.id))
+        .filter(Boolean)
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().top + window.scrollY -
+            (b.getBoundingClientRect().top + window.scrollY)
+        );
+
+      let current = '';
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= activationLine) {
+          current = section.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    computeActiveSection();
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        computeActiveSection();
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -77,8 +123,10 @@ const Header = () => {
         0,
         element.getBoundingClientRect().top + window.scrollY - headerOffset
       );
-      window.scrollTo({ top, behavior: 'smooth' });
+      // Lock scroll-spy briefly during smooth scroll so intermediate sections never flash active
+      clickLockUntilRef.current = Date.now() + 850;
       setActiveSection(targetId);
+      window.scrollTo({ top, behavior: 'smooth' });
       if (window.location.hash !== href) {
         window.history.replaceState(null, '', href);
       }
@@ -108,9 +156,13 @@ const Header = () => {
           href="#home"
           onClick={(e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            clickLockUntilRef.current = Date.now() + 850;
             setActiveSection('');
             setIsMobileMenuOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.location.hash) {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
           }}
           className="inline-flex items-center shrink-0 py-1 text-ink transition-opacity hover:opacity-80"
           aria-label="Awais Waheed — Back to top"
