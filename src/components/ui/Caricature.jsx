@@ -240,6 +240,7 @@ const drawTossMotionTrail = (ctx, trail) => {
 const drawRealisticGroundShadow = (
   ctx,
   shadowCanvas,
+  blurCanvas,
   {
     bodyImg,
     sleeveImg,
@@ -264,9 +265,14 @@ const drawRealisticGroundShadow = (
   }
 ) => {
   const sCtx = shadowCanvas.getContext('2d');
-  if (sCtx) {
-    sCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+  const bCtx = blurCanvas.getContext('2d');
+  if (sCtx && bCtx) {
+    const sw = shadowCanvas.width;
+    const sh = shadowCanvas.height;
+    sCtx.setTransform(1, 0, 0, 1, 0, 0);
+    sCtx.clearRect(0, 0, sw, sh);
     sCtx.save();
+    sCtx.scale(0.5, 0.5);
 
     // Project character + moving whole arm + head + flying tokens card onto the ground plane (y = 598)
     // Studio key light from front-left-above -> negative skewX casts shadow cleanly right & behind feet (inside 420px stage!)
@@ -319,21 +325,25 @@ const drawRealisticGroundShadow = (
     // Tint entire silhouette with realistic distance falloff gradient (darker near feet, softer far away)
     sCtx.globalCompositeOperation = 'source-in';
     sCtx.setTransform(1, 0, 0, 1, 0, 0);
-    const falloffGrad = sCtx.createLinearGradient(210, 608, 355, 495);
+    const falloffGrad = sCtx.createLinearGradient(105, 304, 178, 248);
     falloffGrad.addColorStop(0, 'rgba(8, 13, 26, 0.30)');
     falloffGrad.addColorStop(0.45, 'rgba(8, 13, 26, 0.16)');
     falloffGrad.addColorStop(1, 'rgba(8, 13, 26, 0.04)');
     sCtx.fillStyle = falloffGrad;
-    sCtx.fillRect(0, 0, STAGE_W, STAGE_H);
+    sCtx.fillRect(0, 0, sw, sh);
     sCtx.restore();
 
-    // Composite blurred silhouette cast shadow onto main canvas
-    ctx.save();
-    if ('filter' in ctx) {
-      ctx.filter = 'blur(5.5px)';
+    // Blur strictly on the tiny half-res offscreen buffer (~10x faster than blurring the full Retina canvas!)
+    bCtx.clearRect(0, 0, sw, sh);
+    bCtx.save();
+    if ('filter' in bCtx) {
+      bCtx.filter = 'blur(2.75px)';
     }
-    ctx.drawImage(shadowCanvas, 0, 0, STAGE_W, STAGE_H);
-    ctx.restore();
+    bCtx.drawImage(shadowCanvas, 0, 0, sw, sh);
+    bCtx.restore();
+
+    // Composite pre-blurred shadow onto main canvas with zero filter cost on the main context
+    ctx.drawImage(blurCanvas, 0, 0, STAGE_W, STAGE_H);
   }
 
   // Crisp per-sneaker contact occlusion shadows (sharpest & darkest right under the rubber soles)
@@ -465,6 +475,7 @@ const Caricature = ({ className = '' }) => {
   useEffect(() => {
     const sim = simRef.current;
     let rafId = 0;
+    let observer = null;
     let cancelled = false;
 
     const loadImg = (src) =>
@@ -497,10 +508,12 @@ const Caricature = ({ className = '' }) => {
       canvas.width = Math.round(STAGE_W * dpr);
       canvas.height = Math.round(STAGE_H * dpr);
 
-      // Reusable offscreen buffer for projecting the live moving silhouette shadow
       const shadowCanvas = document.createElement('canvas');
-      shadowCanvas.width = STAGE_W;
-      shadowCanvas.height = STAGE_H;
+      shadowCanvas.width = STAGE_W / 2;
+      shadowCanvas.height = STAGE_H / 2;
+      const blurCanvas = document.createElement('canvas');
+      blurCanvas.width = STAGE_W / 2;
+      blurCanvas.height = STAGE_H / 2;
 
       let lastTime = performance.now();
 
@@ -557,7 +570,10 @@ const Caricature = ({ className = '' }) => {
       };
 
       const renderFrame = (now) => {
-        if (cancelled) return;
+        if (cancelled || !isVisible) {
+          rafId = 0;
+          return;
+        }
         const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
 
@@ -820,8 +836,8 @@ const Caricature = ({ className = '' }) => {
         const headPivotY = neckWY + 10;
         const totalHeadRad = (sim.headTilt.val * Math.PI) / 180 + neckDef.rotRad * 0.8;
 
-        // 4a. Live Projected Silhouette + Per-Sneaker Contact Ground Shadow
-        drawRealisticGroundShadow(ctx, shadowCanvas, {
+        // 4a. Live Projected Silhouette + Per-Sneaker Contact Ground Shadow (half-res offscreen blur for 60fps scroll smoothness)
+        drawRealisticGroundShadow(ctx, shadowCanvas, blurCanvas, {
           bodyImg: sim.bodyImg,
           sleeveImg: sim.sleeveImg,
           armImg: sim.armImg,
@@ -966,16 +982,36 @@ const Caricature = ({ className = '' }) => {
         ctx.drawImage(sim.handFrontImg, -CUFF_LOCAL_X, -CUFF_LOCAL_Y, BODY_W, BODY_H);
         ctx.restore();
 
-        if (!prefersReducedMotion) {
+        if (!prefersReducedMotion && isVisible) {
           rafId = requestAnimationFrame(renderFrame);
+        } else {
+          rafId = 0;
         }
       };
+
+      // Pause the 60fps canvas animation automatically when scrolled offscreen so scrolling below the Hero is 100% silky smooth
+      let isVisible = true;
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !prefersReducedMotion && !rafId && !cancelled) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(renderFrame);
+          } else if (!isVisible && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { rootMargin: '120px 0px' }
+      );
+      observer.observe(canvas);
 
       rafId = requestAnimationFrame(renderFrame);
     });
 
     return () => {
       cancelled = true;
+      if (observer) observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, [prefersReducedMotion]);
@@ -988,7 +1024,7 @@ const Caricature = ({ className = '' }) => {
     >
       <canvas
         ref={canvasRef}
-        className="block aspect-[420/620] w-[clamp(405px,46vw,475px)] 2xl:w-[485px] h-auto max-w-none mx-auto"
+        className="will-change-transform block aspect-[420/620] w-[clamp(405px,46vw,475px)] 2xl:w-[485px] h-auto max-w-none mx-auto"
       />
     </div>
   );

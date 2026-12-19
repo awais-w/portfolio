@@ -23,7 +23,7 @@ const Hero = () => {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-canvas/25 backdrop-blur-[1px] z-0"
+          className="pointer-events-none absolute inset-0 bg-canvas/20 z-0"
         />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 w-full flex-1 flex flex-col">
@@ -174,7 +174,7 @@ const Hero = () => {
       </section>
 
       {/* Selected Impact Strip seamlessly bridging into Selected Work */}
-      <div className="relative z-10 border-t border-hairline bg-canvas/95 backdrop-blur-sm py-10 sm:py-14 md:py-16">
+      <div className="relative z-10 border-t border-hairline bg-canvas py-10 sm:py-14 md:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {selectedImpact.map((item, idx) => (
             <motion.div

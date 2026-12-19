@@ -11,7 +11,11 @@ const Contact = () => {
     <section id="contact" className="py-16 sm:py-20 md:py-28 border-t border-hairline relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-[640px] h-[340px] rounded-full bg-blue-500/12 blur-[120px]"
+        style={{
+          background:
+            'radial-gradient(ellipse, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 70%)'
+        }}
+        className="pointer-events-none absolute -bottom-36 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full"
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">

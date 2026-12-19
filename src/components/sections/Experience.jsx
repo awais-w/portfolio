@@ -50,7 +50,7 @@ const Experience = () => {
           <motion.div
             aria-hidden="true"
             style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
-            className="absolute left-3 sm:left-4 lg:left-1/2 lg:-translate-x-1/2 top-2 bottom-2 w-[2px] bg-gradient-to-b from-accent-cyan via-accent to-indigo-500 shadow-[0_0_16px_rgba(56,189,248,0.5)]"
+            className="will-change-transform absolute left-3 sm:left-4 lg:left-1/2 lg:-translate-x-1/2 top-2 bottom-2 w-[2px] bg-gradient-to-b from-accent-cyan via-accent to-indigo-500"
           />
 
           <ol className="space-y-8 sm:space-y-10 lg:space-y-14">

@@ -475,29 +475,19 @@ dialog.project-dialog::backdrop {
   }
 }
 
-/* Hero parallax blobs blend cleanly in both light and dark schemes */
+/* Hero parallax blobs blend cleanly in both light and dark schemes (GPU radial gradients — no blend-mode repaints) */
 .hero-blobs {
-  opacity: 0.72;
-}
-
-.hero-blob {
-  mix-blend-mode: multiply;
+  opacity: 0.92;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hero-blobs {
-    opacity: 0.42;
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hero-blob {
-    mix-blend-mode: screen;
+    opacity: 0.52;
   }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-blobs {
-  opacity: 0.42;
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-blob {
-  mix-blend-mode: screen;
+  opacity: 0.52;
 }
 
 /* Marquee ticker: opt-in motion only under prefers-reduced-motion: no-preference */
