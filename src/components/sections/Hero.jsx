@@ -161,9 +161,14 @@ const Hero = () => {
             </div>
 
             {/* Responsive Multi-Part Animated Avatar Column anchored flush to bottom hero border */}
-            <div className="hidden md:flex md:col-span-5 lg:col-span-5 justify-end items-end self-end overflow-visible md:-mb-[14px] lg:-mb-[16px] md:-mr-12 lg:-mr-10 xl:-mr-12">
+            <motion.div
+              initial={{ opacity: 0, x: 90 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
+              className="hidden md:flex md:col-span-5 lg:col-span-5 justify-end items-end self-end overflow-visible md:-mb-[14px] lg:-mb-[16px] md:-mr-12 lg:-mr-10 xl:-mr-12"
+            >
               <Caricature />
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
