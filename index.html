@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <script>
       try {
         var s = localStorage.getItem('color-scheme');
-        if (s === 'light' || s === 'dark') {
+        if (s === 'dark' || s === 'light') {
           document.querySelector('meta[name="color-scheme"]').content = s;
         }
       } catch (e) {}

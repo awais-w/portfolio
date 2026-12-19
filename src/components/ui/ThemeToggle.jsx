@@ -3,9 +3,6 @@ import { Sun, Moon } from 'lucide-react';
 
 const STORAGE_KEY = 'color-scheme';
 
-const getSystemScheme = () =>
-  window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
 const getMetaEl = () => document.querySelector('meta[name="color-scheme"]');
 
 const readStoredScheme = () => {
@@ -17,10 +14,10 @@ const readStoredScheme = () => {
   }
 };
 
-const applyMetaScheme = (stored) => {
+const applyMetaScheme = (scheme) => {
   const meta = getMetaEl();
   if (meta) {
-    meta.content = stored ?? 'light dark';
+    meta.content = scheme === 'dark' ? 'dark' : 'light';
   }
 };
 
@@ -38,27 +35,20 @@ const ThemeToggle = () => {
   }, []);
 
   const handleToggle = () => {
-    const systemScheme = getSystemScheme();
     const stored = readStoredScheme();
-    const rendered = stored ?? systemScheme;
+    const rendered = stored ?? 'light';
     const target = rendered === 'dark' ? 'light' : 'dark';
 
-    // Only store when diverging from system; remove stored value when returning to system
-    if (target !== systemScheme) {
-      try {
-        localStorage.setItem(STORAGE_KEY, target);
-      } catch {
-        // Still apply to current page even if storage is unavailable
-      }
-      applyMetaScheme(target);
-    } else {
-      try {
+    try {
+      if (target === 'dark') {
+        localStorage.setItem(STORAGE_KEY, 'dark');
+      } else {
         localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore storage errors
       }
-      applyMetaScheme(null);
+    } catch {
+      // Still apply to current page even if storage is unavailable
     }
+    applyMetaScheme(target);
   };
 
   return (

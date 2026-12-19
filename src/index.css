@@ -131,8 +131,8 @@
     color-scheme: light;
   }
 
-  /* Fallback for browsers without light-dark() */
-  @media (prefers-color-scheme: dark) {
+  /* Fallback for browsers without light-dark() when explicitly set to dark */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
     --canvas: var(--canvas-dark);
     --surface: var(--surface-dark);
     --surface-elevated: var(--surface-elevated-dark);
