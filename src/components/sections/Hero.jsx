@@ -54,49 +54,48 @@ const Hero = () => {
                 ))}
               </motion.div>
 
-              {/* Narrow viewports (< md): stacked eyebrow pills with miniature caricature ALWAYS on the right, just above the name */}
-              <div className="relative flex md:hidden items-end justify-start gap-2 sm:gap-4 mb-1.5 -mt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
-                  className="relative z-10 flex flex-col items-start gap-2 pb-2 min-w-0 shrink-0"
-                >
-                  {profile.heroEyebrowItems.map((item) => (
-                    <span
-                      key={item.label}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-hairline text-[11px] sm:text-xs font-mono text-accent tracking-wide shadow-xs whitespace-nowrap"
-                    >
-                      <span aria-hidden="true" className="text-[12px] sm:text-[13px] leading-none">
-                        {item.icon}
+              {/* Narrow viewports (< md): wrap eyebrow+caricature row & h1 in w-fit so caricature ALWAYS aligns to the end of "Awais Waheed", even on 320px */}
+              <div className="inline-flex flex-col w-fit max-w-full md:contents">
+                <div className="relative flex md:hidden items-end justify-start mb-1.5 -mt-4 w-full min-h-[168px] sm:min-h-[215px]">
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
+                    className="relative z-10 flex flex-col items-start gap-2 pb-2 min-w-0"
+                  >
+                    {profile.heroEyebrowItems.map((item) => (
+                      <span
+                        key={item.label}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-hairline text-[11px] sm:text-xs font-mono text-accent tracking-wide shadow-xs whitespace-nowrap"
+                      >
+                        <span aria-hidden="true" className="text-[12px] sm:text-[13px] leading-none">
+                          {item.icon}
+                        </span>
+                        <span>{item.label}</span>
                       </span>
-                      <span>{item.label}</span>
-                    </span>
-                  ))}
-                </motion.div>
+                    ))}
+                  </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
-                  className="flex-1 flex justify-center items-end -mb-1 min-w-0 pointer-events-none"
+                  <motion.div
+                    initial={{ opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
+                    className="absolute -right-5 sm:-right-9 -bottom-1 z-0 pointer-events-none"
+                  >
+                    <Caricature canvasClassName="w-[clamp(112px,31vw,185px)]" />
+                  </motion.div>
+                </div>
+
+                {/* Name + Punchy Positioning Lockup */}
+                <motion.h1
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+                  className="text-[clamp(2.4rem,13vw,4.15rem)] sm:text-[4.25rem] md:text-[4.9rem] lg:text-[5.25rem] xl:text-[5.55rem] font-extralight tracking-[-0.025em] text-ink leading-[1.02] whitespace-nowrap"
                 >
-                  <Caricature
-                    className="translate-x-[8%]"
-                    canvasClassName="w-[clamp(112px,31vw,185px)]"
-                  />
-                </motion.div>
+                  {profile.heroHeadline}
+                </motion.h1>
               </div>
-
-              {/* Name + Punchy Positioning Lockup */}
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
-                className="text-[clamp(2.4rem,13vw,4.15rem)] sm:text-[4.25rem] md:text-[4.9rem] lg:text-[5.25rem] xl:text-[5.55rem] font-extralight tracking-[-0.025em] text-ink leading-[1.02] whitespace-nowrap"
-              >
-                {profile.heroHeadline}
-              </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
