@@ -18,6 +18,12 @@ const BackgroundBlobs = () => {
   const x3 = useSpring(useTransform(mouseX, [0, 1], [160, -160]), springConfig);
   const y3 = useSpring(useTransform(mouseY, [0, 1], [-160, 160]), springConfig);
 
+  const x4 = useSpring(useTransform(mouseX, [0, 1], [-200, 200]), springConfig);
+  const y4 = useSpring(useTransform(mouseY, [0, 1], [150, -150]), springConfig);
+
+  const x5 = useSpring(useTransform(mouseX, [0, 1], [-140, 140]), springConfig);
+  const y5 = useSpring(useTransform(mouseY, [0, 1], [-190, 190]), springConfig);
+
   useEffect(() => {
     if (prefersReducedMotion) return;
 
@@ -134,6 +140,22 @@ const BackgroundBlobs = () => {
             'radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, rgba(251, 191, 36, 0.09) 38%, rgba(251, 191, 36, 0) 70%)'
         }}
         className="hero-blob will-change-transform absolute -bottom-[22%] right-[0%] w-[62vw] h-[62vw] max-w-[820px] max-h-[820px] rounded-full"
+      />
+      <motion.div
+        style={{
+          ...(prefersReducedMotion ? undefined : { x: x4, y: y4 }),
+          background:
+            'radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0.09) 38%, rgba(14, 165, 233, 0) 70%)'
+        }}
+        className="hero-blob will-change-transform absolute -bottom-[24%] -left-[12%] w-[64vw] h-[64vw] max-w-[840px] max-h-[840px] rounded-full"
+      />
+      <motion.div
+        style={{
+          ...(prefersReducedMotion ? undefined : { x: x5, y: y5 }),
+          background:
+            'radial-gradient(circle, rgba(139, 92, 246, 0.20) 0%, rgba(139, 92, 246, 0.08) 38%, rgba(139, 92, 246, 0) 70%)'
+        }}
+        className="hero-blob will-change-transform absolute top-[18%] left-[22%] w-[56vw] h-[56vw] max-w-[740px] max-h-[740px] rounded-full"
       />
     </div>
   );

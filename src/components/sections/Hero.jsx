@@ -30,12 +30,12 @@ const Hero = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 flex-1 items-center md:items-stretch">
             {/* Editorial Intro Column */}
             <div className="md:col-span-7 lg:col-span-7 text-left self-center md:py-12 lg:py-16">
-              {/* Desktop / Tablet: single unified pill */}
+              {/* Desktop / Tablet (md+): single unified inline eyebrow pill */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
-                className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-hairline text-xs font-mono text-accent tracking-wide shadow-xs mb-6"
+                className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-hairline text-xs font-mono text-accent tracking-wide shadow-xs mb-6"
               >
                 {profile.heroEyebrowItems.map((item, idx) => (
                   <React.Fragment key={item.label}>
@@ -54,32 +54,46 @@ const Hero = () => {
                 ))}
               </motion.div>
 
-              {/* Mobile: compact single-line role pills */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
-                className="flex sm:hidden flex-wrap items-center gap-1.5 mb-5"
-              >
-                {profile.heroEyebrowItems.map((item) => (
-                  <span
-                    key={item.label}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-hairline text-[11px] font-mono text-accent tracking-wide shadow-xs"
-                  >
-                    <span aria-hidden="true" className="text-[12px] leading-none">
-                      {item.icon}
+              {/* Narrow viewports (< md): stacked eyebrow pills with miniature caricature ALWAYS on the right, just above the name */}
+              <div className="relative flex md:hidden items-end justify-start gap-2 sm:gap-4 mb-1.5 -mt-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
+                  className="relative z-10 flex flex-col items-start gap-2 pb-2 min-w-0 shrink-0"
+                >
+                  {profile.heroEyebrowItems.map((item) => (
+                    <span
+                      key={item.label}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 backdrop-blur-md border border-hairline text-[11px] sm:text-xs font-mono text-accent tracking-wide shadow-xs whitespace-nowrap"
+                    >
+                      <span aria-hidden="true" className="text-[12px] sm:text-[13px] leading-none">
+                        {item.icon}
+                      </span>
+                      <span>{item.label}</span>
                     </span>
-                    <span>{item.label}</span>
-                  </span>
-                ))}
-              </motion.div>
+                  ))}
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
+                  className="flex-1 flex justify-center items-end -mb-1 min-w-0 pointer-events-none"
+                >
+                  <Caricature
+                    className="translate-x-[8%]"
+                    canvasClassName="w-[clamp(112px,31vw,185px)]"
+                  />
+                </motion.div>
+              </div>
 
               {/* Name + Punchy Positioning Lockup */}
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
-                className="text-[3rem] sm:text-[4.25rem] md:text-[4.9rem] lg:text-[5.25rem] xl:text-[5.55rem] font-extralight tracking-[-0.025em] text-ink leading-[1.02] sm:whitespace-nowrap"
+                className="text-[clamp(2.4rem,13vw,4.15rem)] sm:text-[4.25rem] md:text-[4.9rem] lg:text-[5.25rem] xl:text-[5.55rem] font-extralight tracking-[-0.025em] text-ink leading-[1.02] whitespace-nowrap"
               >
                 {profile.heroHeadline}
               </motion.h1>
@@ -167,7 +181,7 @@ const Hero = () => {
               initial={{ opacity: 0, x: 90 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
-              className="hidden md:flex md:col-span-5 lg:col-span-5 justify-end items-end self-end overflow-visible md:-mb-[14px] lg:-mb-[16px] md:-mr-12 lg:-mr-10 xl:-mr-12"
+              className="hidden md:flex md:col-span-5 lg:col-span-5 justify-start items-end self-end overflow-visible md:-mb-[14px] lg:-mb-[16px] md:-ml-10 lg:-ml-8 xl:-ml-6"
             >
               <Caricature />
             </motion.div>

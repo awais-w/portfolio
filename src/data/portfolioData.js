@@ -20,7 +20,7 @@ export const profile = {
   heroHeadline: 'Awais Waheed',
   heroLead: 'Architecting scalable design systems built for humans and AI agents.',
   heroSubheadline:
-    'Currently leading Forge at dunnhumby — uniting multi-brand token architecture, WCAG AA accessibility, React & Storybook delivery, and AI-native MCP workflows.',
+    'Uniting multi-brand token architecture, WCAG accessibility standards, Figma & Storybook delivery, and AI-native MCP workflows to help teams ship faster and with greater consistency.',
   aboutParagraphs: [
     'With over 15 years across product design, visual craft, and front-end engineering, I specialise in building scalable design systems that help multidisciplinary teams ship faster without compromising quality. My focus sits at the intersection of systems architecture, accessibility, and multi-brand theming—creating foundations that feel effortless for designers to use and predictable for engineers to build with.',
     'Beyond component libraries and Figma Variable architectures, I design AI-native workflows that connect structured design knowledge directly to tokenised production code. By pairing modern tooling such as MCP servers, Figma Make, and structured skill definitions with clear documentation and governance, I build systems that serve human teams and AI agents alike.',
@@ -37,12 +37,12 @@ export const heroMetrics = [
   {
     value: '5+',
     label: 'Design Systems',
-    detail: 'Forge, Scholar, Vulcan, IWG, Spark'
+    detail: 'Enterprise & multi-brand platforms'
   },
   {
     value: '12+',
     label: 'Enterprise Brands',
-    detail: 'dunnhumby, British Gas, Regus, NatWest'
+    detail: 'Retail, energy, finance & SaaS'
   },
   {
     value: 'WCAG AA',
@@ -55,9 +55,9 @@ export const selectedImpact = [
   {
     index: '01',
     title: 'Enterprise System Leadership',
-    metric: 'Forge · dunnhumby',
+    metric: 'Governance · Delivery',
     summary:
-      'Leading strategy, governance, contribution models, and release pipelines for dunnhumby’s enterprise design system across product, design, and engineering.'
+      'Leading strategy, governance, contribution models, and release pipelines for enterprise design systems across product, design, and engineering.'
   },
   {
     index: '02',
@@ -68,17 +68,17 @@ export const selectedImpact = [
   },
   {
     index: '03',
-    title: 'Multi-Brand Token Architecture',
-    metric: 'Theming · Localisation',
+    title: 'Product Design & Discovery',
+    metric: 'Discovery · UX',
     summary:
-      'Defined scalable token hierarchies supporting multi-brand theming, responsive behaviour, and localisation across dunnhumby, Regus/Fold7, British Gas, and Alchemy.'
+      'Combining design discovery with design thinking to turn complex usability problems into clear, intuitive, and simple solutions.'
   },
   {
     index: '04',
-    title: 'Accessible-by-Default Foundations',
-    metric: 'WCAG AA · Storybook',
+    title: 'Front-End Engineering',
+    metric: 'HTML · CSS · JS · React',
     summary:
-      'Established WCAG AA-compliant foundations across colour, typography, spacing, component patterns, and interactive Storybook documentation.'
+      'Translating design intent into clean, responsive, and accessible production code—bridging craft and technical feasibility across modern web frameworks.'
   }
 ];
 
@@ -509,6 +509,11 @@ export const leadershipHighlights = [
       'Establishing clear decision frameworks, RFC rituals, contribution paths, and cross-functional adoption standards across product, design, and engineering.'
   },
   {
+    title: 'AI-Enabled Practice Enablement',
+    detail:
+      'Sharing structured playbooks, MCP pipelines, and skill-driven design-to-code patterns that help teams adopt AI responsibly while preserving system fidelity.'
+  },
+  {
     title: 'Workshops & Design Critiques',
     detail:
       'Facilitating discovery workshops, structured critiques, and ways-of-working alignment sessions that build shared ownership across distributed teams.'
@@ -527,11 +532,6 @@ export const leadershipHighlights = [
     title: 'Accessibility & Localisation Advocacy',
     detail:
       'Championing WCAG AA compliance, semantic token discipline, and multi-language readiness as built-in foundations rather than late-stage checks.'
-  },
-  {
-    title: 'AI-Enabled Practice Enablement',
-    detail:
-      'Sharing structured playbooks, MCP pipelines, and skill-driven design-to-code patterns that help teams adopt AI responsibly while preserving system fidelity.'
   }
 ];
 

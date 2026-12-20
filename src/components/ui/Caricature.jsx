@@ -434,7 +434,10 @@ const drawEyesWithBlink = (ctx, blinkAmount) => {
   }
 };
 
-const Caricature = ({ className = '' }) => {
+const Caricature = ({
+  className = '',
+  canvasClassName = 'w-[clamp(405px,46vw,475px)] 2xl:w-[485px]'
+}) => {
   const prefersReducedMotion = useReducedMotion();
   const canvasRef = useRef(null);
 
@@ -476,7 +479,6 @@ const Caricature = ({ className = '' }) => {
     const sim = simRef.current;
     let rafId = 0;
     let observer = null;
-    let cleanupScroll = null;
     let cancelled = false;
 
     const loadImg = (src) =>
@@ -571,7 +573,7 @@ const Caricature = ({ className = '' }) => {
       };
 
       const renderFrame = (now) => {
-        if (cancelled || !isVisible || isScrolling) {
+        if (cancelled || !isVisible) {
           rafId = 0;
           return;
         }
@@ -983,21 +985,18 @@ const Caricature = ({ className = '' }) => {
         ctx.drawImage(sim.handFrontImg, -CUFF_LOCAL_X, -CUFF_LOCAL_Y, BODY_W, BODY_H);
         ctx.restore();
 
-        if (!prefersReducedMotion && isVisible && !isScrolling) {
+        if (!prefersReducedMotion && isVisible) {
           rafId = requestAnimationFrame(renderFrame);
         } else {
           rafId = 0;
         }
       };
 
-      // Pause the 60fps canvas animation both when scrolled offscreen AND while actively scrolling
-      // (keeps the current frame static on screen with zero GPU texture uploads during scroll, then resumes smoothly!)
+      // Pause the 60fps canvas animation only when scrolled offscreen
       let isVisible = true;
-      let isScrolling = false;
-      let scrollResumeTimer = 0;
 
       const resumeIfReady = () => {
-        if (isVisible && !isScrolling && !prefersReducedMotion && !rafId && !cancelled) {
+        if (isVisible && !prefersReducedMotion && !rafId && !cancelled) {
           lastTime = performance.now();
           rafId = requestAnimationFrame(renderFrame);
         }
@@ -1008,25 +1007,6 @@ const Caricature = ({ className = '' }) => {
           cancelAnimationFrame(rafId);
           rafId = 0;
         }
-      };
-
-      const handleScroll = () => {
-        if (!isScrolling) {
-          isScrolling = true;
-          pauseNow();
-        }
-        if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
-        scrollResumeTimer = window.setTimeout(() => {
-          scrollResumeTimer = 0;
-          isScrolling = false;
-          resumeIfReady();
-        }, 140);
-      };
-
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      cleanupScroll = () => {
-        window.removeEventListener('scroll', handleScroll);
-        if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
       };
 
       observer = new IntersectionObserver(
@@ -1042,13 +1022,12 @@ const Caricature = ({ className = '' }) => {
       );
       observer.observe(canvas);
 
-      // Render first frame immediately, then loop only when visible & idle
+      // Render first frame immediately, then loop while visible
       rafId = requestAnimationFrame(renderFrame);
     });
 
     return () => {
       cancelled = true;
-      if (cleanupScroll) cleanupScroll();
       if (observer) observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
@@ -1062,7 +1041,7 @@ const Caricature = ({ className = '' }) => {
     >
       <canvas
         ref={canvasRef}
-        className="will-change-transform block aspect-[420/620] w-[clamp(405px,46vw,475px)] 2xl:w-[485px] h-auto max-w-none mx-auto"
+        className={`will-change-transform block aspect-[420/620] h-auto max-w-none mx-auto ${canvasClassName}`}
       />
     </div>
   );
