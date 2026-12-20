@@ -462,6 +462,11 @@ const ProjectModal = ({ project, onClose }) => {
                               <tr key={row.measure}>
                                 <td className="px-4 py-3 text-ink font-medium">{row.measure}</td>
                                 <td className="px-4 py-3 font-mono text-xs text-ink-muted">
+                                  {row.highlight && (
+                                    <strong className="font-semibold text-ink mr-1">
+                                      {row.highlight}
+                                    </strong>
+                                  )}
                                   {row.value}
                                 </td>
                               </tr>

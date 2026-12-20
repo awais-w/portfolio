@@ -287,14 +287,14 @@ export const projects = [
         }
       ],
       impactMetrics: [
-        { measure: 'Reduction in time to design common UI', value: '~35–45% less time per workflow (projected)' },
-        { measure: 'Engineering time saved', value: '~6–10 hrs per sprint per feature team (projected)' },
-        { measure: 'Adoption', value: '8–12+ product teams across portfolio (projected)' },
-        { measure: 'Accessibility coverage', value: '100% of 27 GA core patterns targeting WCAG 2.2 AA' },
-        { measure: 'Reuse or consistency', value: '44 shared GA & RC patterns across multiple products' }
+        { measure: 'Reduction in time to design common UI', highlight: '~35–45%', value: 'less time per workflow' },
+        { measure: 'Engineering time saved', highlight: '~6–10 hrs', value: 'per sprint per feature team' },
+        { measure: 'Adoption', highlight: '8–12+', value: 'product teams across portfolio' },
+        { measure: 'Accessibility coverage', highlight: '100%', value: 'of 27 GA core patterns targeting WCAG 2.2 AA' },
+        { measure: 'Reuse or consistency', highlight: '44', value: 'shared GA & RC patterns across multiple products' }
       ],
       impactNote:
-        'Figures marked projected are indicative estimates based on enterprise design system benchmarks; component counts reflect the current Forge library inventory (27 GA · 17 RC).',
+        'Indicative estimates based on enterprise design system benchmarks; component counts reflect the current Forge library inventory (27 GA · 17 RC).',
       outcomes: [
         'Created a shared, layered token architecture linking raw primitives, semantic modes (colour & screen), component tokens, and multibrand themes.',
         'Built and curated atomic components across GA, RC, and planned tiers with clear usage guidance and Storybook contracts.',
