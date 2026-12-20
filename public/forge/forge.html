@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Forge: Building a Design System for dunnhumby — Awais Waheed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-soft: #f1f5f9;
+        --ink: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+        --hairline: rgba(15, 23, 42, 0.1);
+        --accent: #0369a1;
+        --accent-blue: #425cc7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #07090f;
+          --surface: #0f1422;
+          --surface-soft: #151c2f;
+          --ink: #f8fafc;
+          --ink-secondary: #cbd5e1;
+          --ink-muted: #94a3b8;
+          --hairline: rgba(255, 255, 255, 0.1);
+          --accent: #38bdf8;
+          --accent-blue: #818cf8;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hero-banner {
+        width: 100%;
+        max-height: 440px;
+        overflow: hidden;
+        background: #0b1224;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .hero-banner img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 440px;
+        object-fit: cover;
+      }
+
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 20px 80px;
+      }
+
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        margin-bottom: 12px;
+      }
+
+      .subtitle {
+        font-size: clamp(1.05rem, 2vw, 1.3rem);
+        font-weight: 300;
+        color: var(--ink-secondary);
+        margin-bottom: 28px;
+      }
+
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 28px;
+        margin-bottom: 32px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        padding: 8px 14px;
+      }
+
+      .logo-badge img {
+        height: 22px;
+        width: auto;
+        display: block;
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+        color: var(--ink-secondary);
+      }
+
+      .highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 44px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+
+      .card dt {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+
+      .card dd {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      section {
+        margin-bottom: 48px;
+      }
+
+      h2 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+
+      h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--ink);
+      }
+
+      p {
+        color: var(--ink-secondary);
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+
+      .step-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--accent);
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      ul.clean-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      ul.clean-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        font-size: 14px;
+        color: var(--ink-secondary);
+      }
+
+      ul.clean-list li::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+        margin-top: 8px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        background: var(--surface);
+        margin: 18px 0 22px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      th {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+      }
+
+      td strong {
+        color: var(--ink);
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+      }
+
+      code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9em;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+        color: var(--accent);
+      }
+
+      figure {
+        margin: 20px 0;
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #ffffff;
+      }
+
+      figure img.dark-frame {
+        background: #3f3f3f;
+        max-height: 580px;
+        object-fit: contain;
+        padding: 12px;
+      }
+
+      figure img.crop-top {
+        height: 360px;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      figcaption {
+        padding: 14px 18px;
+        border-top: 1px solid var(--hairline);
+        font-size: 13px;
+        color: var(--ink-secondary);
+      }
+
+      figcaption .cap-title {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+
+      figcaption .cap-title strong {
+        color: var(--ink);
+      }
+
+      figcaption .cap-source {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--accent);
+      }
+
+      .source-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .source-links a {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        padding: 7px 13px;
+        border-radius: 10px;
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+      }
+
+      .source-links a:hover {
+        background: var(--surface);
+      }
+
+      .note {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-banner">
+      <img src="/images/forge/forge-thumb.svg" alt="Forge Design System overview illustration" />
+    </div>
+
+    <main class="wrap">
+      <p class="eyebrow">dunnhumby · 2024</p>
+      <h1>Forge: Building a Design System for dunnhumby</h1>
+      <p class="subtitle">
+        A shared foundation for a multibrand, accessible and responsive product portfolio
+      </p>
+
+      <div class="meta-bar">
+        <div class="logo-badge">
+          <img src="/images/logos/dunnhumby.png" alt="dunnhumby" />
+        </div>
+        <div class="pills">
+          <span class="pill">Enterprise SaaS</span>
+          <span class="pill">Design Systems</span>
+          <span class="pill">Multibrand</span>
+        </div>
+      </div>
+
+      <dl class="highlights">
+        <div class="card">
+          <dt>Role</dt>
+          <dd>Design System Strategy, Curation &amp; Governance</dd>
+        </div>
+        <div class="card">
+          <dt>Scope</dt>
+          <dd>Foundations · Components · Data Vis · Illustrations · Iconography</dd>
+        </div>
+        <div class="card">
+          <dt>Standards</dt>
+          <dd>Multibrand · WCAG AA · Responsive · Localisation</dd>
+        </div>
+      </dl>
+
+      <section>
+        <div class="grid-2">
+          <div>
+            <h2>Overview</h2>
+            <p>
+              At dunnhumby, product teams needed a design system that could support a growing
+              portfolio of data-rich products across brands, markets and devices. Forge was created
+              as a modern, future-facing system connecting design principles, layered tokens,
+              reusable components and specialist libraries with practical guidance and an operating
+              model for continuous improvement.
+            </p>
+          </div>
+          <div>
+            <h2>The Challenge</h2>
+            <p>
+              The existing component library had grown organically and begun to show its limits:
+              repeated UI decisions were difficult to keep consistent, patterns did not always scale
+              to new contexts, and accessibility and localisation could not be left to individual
+              teams to solve in isolation. The opportunity was to move from a UI inventory to a
+              coherent product capability.
+            </p>
+          </div>
+        </div>
+        <ul class="clean-list">
+          <li>Components and patterns were harder to adapt consistently across brands and product contexts.</li>
+          <li>Teams repeated design and implementation work instead of building on shared decisions.</li>
+          <li>Responsive behaviour, accessibility states and localised content needed more systematic support.</li>
+          <li>Designers and engineers needed clearer guidance on what to use, how to configure it, and how to contribute improvements.</li>
+          <li>A collection of components alone could not support specialist needs such as data visualisation, illustrations and iconography.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Setting the Direction</h2>
+        <p style="margin-bottom: 0">
+          Before scaling component production, we aligned on what Forge needed to make possible:
+          comprehensive across brands, accessible by default, responsive across screen sizes, and
+          ready for localisation. We treated the design system as a shared language and an evolving
+          product—not simply a polished library file.
+        </p>
+      </section>
+
+      <section>
+        <h2>The Process: Build Foundations First</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num">01</span>
+            <h3>Understand the landscape</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Reviewed the existing library and emerging needs across dunnhumby’s product work to
+              pinpoint duplicated effort, brittle patterns, and shared versus product-specific
+              requirements.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">02</span>
+            <h3>Define the system’s principles</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Made accessibility, responsiveness, multibrand support and localisation core design
+              constraints shaping component anatomy, states, content flexibility and layout
+              behaviour.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">03</span>
+            <h3>Establish foundations and tokens</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Created a structured base for colour, spacing, typography and reusable properties so
+              theme or brand adjustments propagate cleanly without redesigning every component.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">04</span>
+            <h3>Compose components with atomic design</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Built reusable components and patterns in a deliberate hierarchy—smaller building
+              blocks support controls, which combine into larger patterns and product experiences.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">05</span>
+            <h3>Document, validate and evolve</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Paired visual definitions with variants, states, responsive behaviour, content
+              guidance and implementation intent—using consumer feedback to improve over time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Layered Token Architecture</h2>
+        <p>
+          Forge’s foundation is organised as a layered token architecture. Each layer has a distinct
+          purpose, creating a clear path from a foundational value to its use in a product
+          interface—supporting multibrand theming, light/dark modes, responsive density, and
+          localisation.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Purpose</th>
+                <th>Example role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primitive tokens</strong></td>
+                <td>Define the underlying scales and raw values.</td>
+                <td>Colour palette, spacing scale, type scale, shape values</td>
+              </tr>
+              <tr>
+                <td><strong>Semantic tokens</strong></td>
+                <td>Give values meaning based on their role in the interface.</td>
+                <td>Text, surface, border, status, interaction (Color mode &amp; Screen mode)</td>
+              </tr>
+              <tr>
+                <td><strong>Component-level application</strong></td>
+                <td>Apply semantic intent to a specific UI pattern.</td>
+                <td>Button label, field border, navigation state, chart series</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img
+            src="/images/forge/tokens-architecture.png"
+            alt="Forge Foundations layered token structure"
+            class="dark-frame"
+          />
+          <figcaption>
+            <span class="cap-source"
+              >Forge Foundations — Token structure showing Primitives, Semantic (Color mode &amp;
+              Screen mode), Components, and Themes.</span
+            >
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Components Designed for Their Consumers</h2>
+        <p>
+          Forge components are built on the foundations and organised using atomic design—spanning
+          27 General Availability (GA) components, 17 Release Candidate (RC) components, and upcoming
+          patterns in active development. Every component is evaluated as a documented contract for
+          both designers and engineers.
+        </p>
+        <figure>
+          <img src="/images/forge/kpi-card.png" alt="Forge KPI Card component specification" />
+          <figcaption>
+            <span class="cap-source"
+              >Forge Components — KPI Card (General availability / GA) showcasing positive,
+              negative, and neutral variants with trend iconography and Storybook contract.</span
+            >
+          </figcaption>
+        </figure>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Anatomy &amp; composition</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              What the component is made of and how it combines with other patterns.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Variants &amp; states</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Meaningful options, interaction states and feedback consumers need.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Responsive behaviour</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              How the pattern adapts to available space and different product contexts.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Accessibility</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Semantic intent, keyboard expectations, state communication and inclusive use.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Content &amp; localisation</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              How labels, longer strings and translated content affect layout and comprehension.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Usage guidance</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              When to use the pattern, when not to, and how to configure it appropriately.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Implementation clarity</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Details engineers need to build and maintain behaviour consistently.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Beyond Core UI: Specialist Libraries</h2>
+        <figure>
+          <img
+            src="/images/forge/clustered-bar-chart.png"
+            alt="Forge clustered bar chart with interaction tooltip"
+          />
+          <figcaption>
+            <div class="cap-title">
+              <strong>Data Visualisation</strong>
+              <span class="cap-source">Forge Data vis · Bar chart / Clustered with interaction</span>
+            </div>
+            Shared chart patterns and guidance for communicating analytical comparisons across
+            data-rich products—including bar, column, donut, line, bubble, scatter, quadrant, and
+            waterfall charts.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="/images/forge/illustrations.png" alt="Forge Illustrations library overview" />
+          <figcaption>
+            <div class="cap-title">
+              <strong>Illustrations</strong>
+              <span class="cap-source">Forge Illustrations · Library Overview</span>
+            </div>
+            A recognisable visual language for explanatory, onboarding, error, and empty-state
+            moments (Data, Discovery, Empty state, Not found, Bug fix, Time out, Info, Success,
+            Testing, Danger, Lost, Restricted).
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/images/forge/iconography.png"
+            alt="Forge Iconography library powered by Phosphor icons"
+            class="crop-top"
+          />
+          <figcaption>
+            <div class="cap-title">
+              <strong>Iconography</strong>
+              <span class="cap-source">Forge Iconography · Design (Phosphor outline &amp; fill)</span>
+            </div>
+            A structured, multi-category symbol library powered by Phosphor icons across 18
+            categories—providing consistent outline and fill variants for actions, navigation, and
+            interface communication.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Storybook &amp; Automated Figma-to-Code (MCP)</h2>
+        <p>
+          To eliminate handoff drift between design and engineering, Forge pairs interactive
+          Storybook documentation with an automated Figma-to-code workflow powered by Figma
+          MCP—turning published Figma libraries into structured, machine-readable source context for
+          both humans and AI agents.
+        </p>
+        <figure>
+          <img
+            src="/images/forge/storybook-card.jpg"
+            alt="Forge Storybook Default Card with live theme switcher, direction toggle, and 16 controls"
+            style="background: #18191e"
+          />
+          <figcaption>
+            <div class="cap-title">
+              <strong>Interactive Storybook Documentation</strong>
+              <span class="cap-source">Forge Storybook · Default Card</span>
+            </div>
+            Live brand theme switching (<em>Scintilla</em>), LTR/RTL direction toggle, 16 typed
+            Controls, Actions, Interactions, and built-in accessibility tooling.
+          </figcaption>
+        </figure>
+        <div class="grid-2">
+          <div class="card">
+            <span class="step-num">01</span>
+            <h3>Structured Figma Authoring</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Components are authored using semantic Figma Variables, explicit variant/state
+              matrices, auto-layout, and accessibility annotations so intent is encoded directly in
+              the file.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">02</span>
+            <h3>Figma MCP Context Extraction</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              AI agents read node metadata, variable definitions, layout constraints, and visual
+              references directly from Forge Figma libraries via the Figma MCP server—removing
+              manual redlining.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">03</span>
+            <h3>Automated Code Implementation</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Guided by custom <code>SKILL.md</code> playbooks and token mappings, Figma designs
+              translate directly into React, TypeScript, CSS Modules, and token-bound component
+              APIs.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">04</span>
+            <h3>Storybook Verification Loop</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Components ship into Storybook with typed Controls, live multi-brand &amp; LTR/RTL
+              switchers, Actions, Interactions tests, and WCAG accessibility checks before release.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Governance: Keeping Forge Healthy</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="step-num">01</span>
+            <h3>A clear route for change</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Teams raise requests capturing the user problem, context, evidence, affected products,
+              urgency and constraints—separating shared needs from local exceptions.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">02</span>
+            <h3>Review &amp; prioritisation</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Requests are assessed for reuse, alignment with Forge principles, accessibility,
+              multibrand and localisation impact, responsive behaviour, technical fit and effort.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">03</span>
+            <h3>Design &amp; engineering together</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Accepted work is co-developed: design documents intent while engineering validates
+              feasibility, API behaviour and maintenance cost across variants and states.
+            </p>
+          </div>
+          <div class="card">
+            <span class="step-num">04</span>
+            <h3>Release, communicate &amp; learn</h3>
+            <p style="margin-bottom: 0; font-size: 13.5px">
+              Changes are versioned and shared through release notes and team channels. Adoption
+              signals and feedback feed continuously into future priorities.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Measuring Impact</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th>Target / Metric</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Reduction in time to design common UI</strong></td>
+                <td class="mono">~35–45% less time per workflow (projected)</td>
+              </tr>
+              <tr>
+                <td><strong>Engineering time saved</strong></td>
+                <td class="mono">~6–10 hrs per sprint per feature team (projected)</td>
+              </tr>
+              <tr>
+                <td><strong>Adoption</strong></td>
+                <td class="mono">8–12+ product teams across portfolio (projected)</td>
+              </tr>
+              <tr>
+                <td><strong>Accessibility coverage</strong></td>
+                <td class="mono">100% of 27 GA core patterns targeting WCAG 2.2 AA</td>
+              </tr>
+              <tr>
+                <td><strong>Reuse or consistency</strong></td>
+                <td class="mono">44 shared GA &amp; RC patterns across multiple products</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Figures marked projected are indicative estimates based on enterprise design system
+          benchmarks; component counts reflect the current Forge library inventory (27 GA · 17 RC).
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Outcome</h2>
+        <p style="color: var(--ink)">
+          Forge created a shared foundation for dunnhumby teams to design and build product
+          experiences with greater coherence—curated to support a multibrand, accessible, responsive
+          and localised product portfolio while making collaboration between design and engineering
+          more straightforward.
+        </p>
+        <div class="source-links">
+          <a href="https://www.figma.com/design/kPOO823Sz7n3C9hsqLqUf8/Forge---Foundations" target="_blank" rel="noopener noreferrer">Forge Foundations ↗</a>
+          <a href="https://www.figma.com/design/65RX3NG5Y9I1VggBDLqEYa/Forge---Components" target="_blank" rel="noopener noreferrer">Forge Components ↗</a>
+          <a href="https://www.figma.com/design/WxBM53C2vK8SeD31WOoQLV/Forge---Data-vis" target="_blank" rel="noopener noreferrer">Forge Data vis ↗</a>
+          <a href="https://www.figma.com/design/OMUTpE6uPaMuLBsx84KcIA/Forge---Illustrations" target="_blank" rel="noopener noreferrer">Forge Illustrations ↗</a>
+          <a href="https://www.figma.com/design/R2kqarujZSBRrQGr8jn1a1/Forge---Iconography" target="_blank" rel="noopener noreferrer">Forge Iconography ↗</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

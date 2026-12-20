@@ -170,29 +170,322 @@ const ProjectModal = ({ project, onClose }) => {
                     ))}
                   </dl>
 
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
-                        Overview
-                      </h3>
-                      <p className="text-base text-ink-secondary leading-relaxed">
-                        {project.caseStudy.overview}
+                  <div className="space-y-4">
+                    {project.caseStudy.subtitle && (
+                      <p className="text-lg sm:text-xl font-light text-ink leading-snug tracking-tight max-w-3xl">
+                        {project.caseStudy.subtitle}
                       </p>
+                    )}
+                    <div className="grid md:grid-cols-2 gap-8">
+                      <div>
+                        <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
+                          Overview
+                        </h3>
+                        <p className="text-base text-ink-secondary leading-relaxed">
+                          {project.caseStudy.overview}
+                        </p>
+                      </div>
+                      <div>
+                        <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
+                          The Challenge
+                        </h3>
+                        <p className="text-base text-ink-secondary leading-relaxed">
+                          {project.caseStudy.challenge}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-3">
-                        Challenge
-                      </h3>
-                      <p className="text-base text-ink-secondary leading-relaxed">
-                        {project.caseStudy.challenge}
-                      </p>
-                    </div>
+
+                    {project.caseStudy.challengePoints && (
+                      <ul className="grid sm:grid-cols-2 gap-3 pt-2">
+                        {project.caseStudy.challengePoints.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-surface border border-hairline text-sm text-ink-secondary leading-relaxed"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
-                  <div className="p-6 md:p-8 studio-card rounded-2xl">
-                    <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-5">
+                  {project.caseStudy.direction && (
+                    <div className="p-6 md:p-7 rounded-2xl border border-hairline bg-surface/70">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-2.5">
+                        Setting the Direction
+                      </h3>
+                      <p className="text-sm md:text-base text-ink-secondary leading-relaxed">
+                        {project.caseStudy.direction}
+                      </p>
+                    </div>
+                  )}
+
+                  {project.caseStudy.processSteps && (
+                    <div>
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-4">
+                        The Process: Build Foundations First
+                      </h3>
+                      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {project.caseStudy.processSteps.map((item) => (
+                          <div key={item.step} className="p-5 studio-card rounded-xl">
+                            <span className="text-[11px] font-mono text-accent-cyan block mb-2">
+                              {item.step}
+                            </span>
+                            <h4 className="text-sm font-semibold text-ink mb-1.5">
+                              {item.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                              {item.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.caseStudy.tokenArchitecture && (
+                    <div className="space-y-5">
+                      <div>
+                        <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-2.5">
+                          Layered Token Architecture
+                        </h3>
+                        <p className="text-sm md:text-base text-ink-secondary leading-relaxed">
+                          {project.caseStudy.tokenArchitecture.summary}
+                        </p>
+                      </div>
+
+                      <div className="overflow-x-auto rounded-xl border border-hairline bg-surface">
+                        <table className="w-full text-left border-collapse text-sm">
+                          <thead>
+                            <tr className="border-b border-hairline text-xs font-mono uppercase tracking-wider text-ink-muted">
+                              <th className="px-4 py-3 font-medium">Layer</th>
+                              <th className="px-4 py-3 font-medium">Purpose</th>
+                              <th className="px-4 py-3 font-medium">Example Role</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-hairline">
+                            {project.caseStudy.tokenArchitecture.layers.map((row) => (
+                              <tr key={row.layer}>
+                                <td className="px-4 py-3 font-semibold text-ink whitespace-nowrap">
+                                  {row.layer}
+                                </td>
+                                <td className="px-4 py-3 text-ink-secondary">{row.purpose}</td>
+                                <td className="px-4 py-3 text-ink-secondary">{row.example}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {project.caseStudy.tokenArchitecture.image && (
+                        <figure className="rounded-2xl overflow-hidden border border-hairline bg-surface">
+                          <img
+                            src={project.caseStudy.tokenArchitecture.image}
+                            alt={project.caseStudy.tokenArchitecture.caption}
+                            className="w-full max-h-[540px] object-contain bg-[#3f3f3f] p-2 sm:p-4"
+                            loading="lazy"
+                          />
+                          <figcaption className="px-4 py-3 text-xs font-mono text-ink-muted border-t border-hairline">
+                            {project.caseStudy.tokenArchitecture.caption}
+                          </figcaption>
+                        </figure>
+                      )}
+                    </div>
+                  )}
+
+                  {project.caseStudy.componentsSection && (
+                    <div className="space-y-5">
+                      <div>
+                        <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-2.5">
+                          Components Designed for Their Consumers
+                        </h3>
+                        <p className="text-sm md:text-base text-ink-secondary leading-relaxed">
+                          {project.caseStudy.componentsSection.summary}
+                        </p>
+                      </div>
+
+                      {project.caseStudy.componentsSection.image && (
+                        <figure className="rounded-2xl overflow-hidden border border-hairline bg-surface">
+                          <img
+                            src={project.caseStudy.componentsSection.image}
+                            alt={project.caseStudy.componentsSection.caption}
+                            className="w-full h-auto object-contain bg-white"
+                            loading="lazy"
+                          />
+                          <figcaption className="px-4 py-3 text-xs font-mono text-ink-muted border-t border-hairline">
+                            {project.caseStudy.componentsSection.caption}
+                          </figcaption>
+                        </figure>
+                      )}
+
+                      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        {project.caseStudy.componentsSection.criteria.map((c) => (
+                          <div key={c.title} className="p-4 rounded-xl bg-surface border border-hairline">
+                            <h4 className="text-xs font-mono uppercase tracking-wide text-ink mb-1">
+                              {c.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                              {c.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.caseStudy.specialistLibraries && (
+                    <div className="space-y-5">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan">
+                        Beyond Core UI: Specialist Libraries
+                      </h3>
+                      <div className="grid md:grid-cols-1 gap-5">
+                        {project.caseStudy.specialistLibraries.map((lib) => (
+                          <figure
+                            key={lib.title}
+                            className="rounded-2xl overflow-hidden border border-hairline bg-surface"
+                          >
+                            <div className="bg-white border-b border-hairline">
+                              <img
+                                src={lib.image}
+                                alt={lib.source}
+                                className={
+                                  lib.imageClassName ||
+                                  'w-full max-h-[520px] object-contain p-2 sm:p-4'
+                                }
+                                loading="lazy"
+                              />
+                            </div>
+                            <figcaption className="p-5 space-y-1.5">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-sm font-semibold text-ink">
+                                  {lib.title}
+                                </span>
+                                <span className="text-[11px] font-mono text-accent-cyan">
+                                  {lib.source}
+                                </span>
+                              </div>
+                              <p className="text-sm text-ink-secondary leading-relaxed">
+                                {lib.summary}
+                              </p>
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.caseStudy.storybookAndMcp && (
+                    <div className="space-y-5">
+                      <div>
+                        <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-2.5">
+                          Storybook &amp; Automated Figma-to-Code (MCP)
+                        </h3>
+                        <p className="text-sm md:text-base text-ink-secondary leading-relaxed">
+                          {project.caseStudy.storybookAndMcp.summary}
+                        </p>
+                      </div>
+
+                      {project.caseStudy.storybookAndMcp.image && (
+                        <figure className="rounded-2xl overflow-hidden border border-hairline bg-surface">
+                          <img
+                            src={project.caseStudy.storybookAndMcp.image}
+                            alt={project.caseStudy.storybookAndMcp.caption}
+                            className="w-full h-auto object-cover bg-[#18191e]"
+                            loading="lazy"
+                          />
+                          <figcaption className="px-4 py-3 text-xs font-mono text-ink-muted border-t border-hairline">
+                            {project.caseStudy.storybookAndMcp.caption}
+                          </figcaption>
+                        </figure>
+                      )}
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        {project.caseStudy.storybookAndMcp.steps.map((s) => (
+                          <div key={s.step} className="p-5 studio-card rounded-xl">
+                            <span className="text-[11px] font-mono text-accent-cyan block mb-1.5">
+                              {s.step}
+                            </span>
+                            <h4 className="text-sm font-semibold text-ink mb-1.5">
+                              {s.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                              {s.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.caseStudy.governance && (
+                    <div>
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan mb-4">
+                        Governance: Keeping Forge Healthy
+                      </h3>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        {project.caseStudy.governance.map((item, idx) => (
+                          <div key={item.title} className="p-5 studio-card rounded-xl">
+                            <span className="text-[11px] font-mono text-ink-muted block mb-1.5">
+                              0{idx + 1}
+                            </span>
+                            <h4 className="text-sm font-semibold text-ink mb-1.5">
+                              {item.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                              {item.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.caseStudy.impactMetrics && (
+                    <div className="space-y-3">
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan">
+                        Measuring Impact
+                      </h3>
+                      <div className="overflow-x-auto rounded-xl border border-hairline bg-surface">
+                        <table className="w-full text-left border-collapse text-sm">
+                          <thead>
+                            <tr className="border-b border-hairline text-xs font-mono uppercase tracking-wider text-ink-muted">
+                              <th className="px-4 py-3 font-medium">Measure</th>
+                              <th className="px-4 py-3 font-medium">Target / Metric</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-hairline">
+                            {project.caseStudy.impactMetrics.map((row) => (
+                              <tr key={row.measure}>
+                                <td className="px-4 py-3 text-ink font-medium">{row.measure}</td>
+                                <td className="px-4 py-3 font-mono text-xs text-ink-muted">
+                                  {row.value}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {project.caseStudy.impactNote && (
+                        <p className="text-xs font-mono text-ink-muted">
+                          Note: {project.caseStudy.impactNote}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="p-6 md:p-8 studio-card rounded-2xl space-y-4">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-accent-cyan">
                       Key Outcomes &amp; Architecture
                     </h3>
+                    {project.caseStudy.outcomeSummary && (
+                      <p className="text-sm md:text-base text-ink leading-relaxed">
+                        {project.caseStudy.outcomeSummary}
+                      </p>
+                    )}
                     <ul className="space-y-3.5">
                       {project.caseStudy.outcomes.map((outcome) => (
                         <li
@@ -208,6 +501,28 @@ const ProjectModal = ({ project, onClose }) => {
                       ))}
                     </ul>
                   </div>
+
+                  {project.caseStudy.sources && (
+                    <div>
+                      <h3 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">
+                        Source Figma Libraries
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {project.caseStudy.sources.map((src) => (
+                          <a
+                            key={src.label}
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono bg-pill border border-hairline text-accent-cyan hover:bg-surface rounded-lg transition-colors"
+                          >
+                            <span>{src.label}</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   <div>
                     <h3 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">

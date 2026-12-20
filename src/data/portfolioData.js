@@ -85,34 +85,235 @@ export const selectedImpact = [
 export const projects = [
   {
     id: 'forge_ai',
-    featured: true,
-    hidden: true, // Set to false when ready to expose
-    category: 'AI & Design Ops',
-    year: '2024 – Present',
+    featured: false,
+    hidden: false,
+    category: 'Design Systems',
+    year: '2024',
     client: 'dunnhumby',
-    title: 'Forge Design System & AI-Native Workflows',
-    thumb: '/images/generated/forge-case-study.jpg',
+    title: 'Forge: Building a Design System for dunnhumby',
+    thumb: '/images/forge/forge-thumb.svg',
+    contentUrl: '/forge/forge.html',
     shortDesc:
-      'Leading dunnhumby’s enterprise design system—combining multi-brand token architecture, automated localisation sync, WCAG AA foundations, and AI-native MCP/SKILL.md design-to-code pipelines.',
-    tools: ['Figma Variables', 'MCP Tooling', 'SKILL.md', 'React', 'TypeScript', 'Storybook'],
-    industry: ['Enterprise SaaS', 'Design Systems', 'AI Workflows'],
+      'A shared foundation for a multibrand, accessible, responsive, and localised product portfolio—spanning layered tokens, atomic components, data vis, illustrations, iconography, and governance.',
+    tools: ['Figma Variables', 'Design Tokens', 'React', 'TypeScript', 'Storybook', 'MCP Tooling'],
+    industry: ['Enterprise SaaS', 'Design Systems', 'Multibrand'],
     accent: '#38BDF8',
     logo: '/images/logos/dunnhumby.png',
     caseStudy: {
+      subtitle: 'A shared foundation for a multibrand, accessible and responsive product portfolio',
       overview:
-        'Forge is dunnhumby’s enterprise design system powering customer data science products globally. As Design System Manager, I lead the strategy, governance, and evolution of Forge alongside a cross-functional team of designers and engineers—while pioneering AI-native workflows that make the design system legible to both humans and AI agents.',
+        'At dunnhumby, product teams needed a design system that could support a growing portfolio of data-rich products across brands, markets and devices. Forge was created as a modern, future-facing system connecting design principles, layered tokens, reusable components and specialist libraries with practical guidance and an operating model for continuous improvement.',
       challenge:
-        'Enterprise product teams needed consistent multi-brand theming, responsive behaviour, and localisation across complex data-heavy interfaces—while traditional handoff created drift between Figma libraries, token definitions, and production React components.',
+        'The existing component library had grown organically and begun to show its limits: repeated UI decisions were difficult to keep consistent, patterns did not always scale to new contexts, and accessibility and localisation could not be left to individual teams to solve in isolation. The opportunity was to move from a UI inventory to a coherent product capability.',
+      challengePoints: [
+        'Components and patterns were harder to adapt consistently across brands and product contexts.',
+        'Teams repeated design and implementation work instead of building on shared decisions.',
+        'Responsive behaviour, accessibility states and localised content needed more systematic support.',
+        'Designers and engineers needed clearer guidance on what to use, how to configure it, and how to contribute improvements.',
+        'A collection of components alone could not support specialist needs such as data visualisation, illustrations and iconography.'
+      ],
+      direction:
+        'Before scaling component production, we aligned on what Forge needed to make possible: comprehensive across brands, accessible by default, responsive across screen sizes, and ready for localisation. We treated the design system as a shared language and an evolving product—not simply a polished library file.',
+      processSteps: [
+        {
+          step: '01',
+          title: 'Understand the landscape',
+          detail:
+            'Reviewed the existing library and emerging needs across dunnhumby’s product work to pinpoint duplicated effort, brittle patterns, and shared versus product-specific requirements.'
+        },
+        {
+          step: '02',
+          title: 'Define the system’s principles',
+          detail:
+            'Made accessibility, responsiveness, multibrand support and localisation core design constraints that shape component anatomy, states, content flexibility and layout behaviour.'
+        },
+        {
+          step: '03',
+          title: 'Establish foundations and tokens',
+          detail:
+            'Created a structured base for colour, spacing, typography and reusable properties so theme or brand adjustments propagate cleanly without redesigning every component.'
+        },
+        {
+          step: '04',
+          title: 'Compose components with atomic design',
+          detail:
+            'Built reusable components and patterns in a deliberate hierarchy—smaller building blocks support controls, which combine into larger patterns and product experiences.'
+        },
+        {
+          step: '05',
+          title: 'Document, validate and evolve',
+          detail:
+            'Paired visual definitions with variants, states, responsive behaviour, content guidance and implementation intent—using consumer feedback to identify gaps and improve over time.'
+        }
+      ],
+      tokenArchitecture: {
+        summary:
+          'Forge’s foundation is organised as a layered token architecture. Each layer has a distinct purpose, creating a clear path from a foundational value to its use in a product interface—supporting multibrand theming, light/dark modes, responsive density, and localisation.',
+        image: '/images/forge/tokens-architecture.png',
+        caption:
+          'Forge Foundations — Token structure showing Primitives, Semantic (Color mode & Screen mode), Components, and Themes.',
+        layers: [
+          {
+            layer: 'Primitive tokens',
+            purpose: 'Define the underlying scales and raw values.',
+            example: 'Colour palette, spacing scale, type scale, shape values'
+          },
+          {
+            layer: 'Semantic tokens',
+            purpose: 'Give values meaning based on their role in the interface.',
+            example: 'Text, surface, border, status, interaction (Color mode & Screen mode)'
+          },
+          {
+            layer: 'Component-level application',
+            purpose: 'Apply semantic intent to a specific UI pattern.',
+            example: 'Button label, field border, navigation state, chart series'
+          }
+        ]
+      },
+      componentsSection: {
+        summary:
+          'Forge components are built on the foundations and organised using atomic design—spanning 27 General Availability (GA) components, 17 Release Candidate (RC) components, and upcoming patterns in active development. Every component is evaluated as a documented contract for both designers and engineers.',
+        image: '/images/forge/kpi-card.png',
+        caption:
+          'Forge Components — KPI Card (General availability / GA) showcasing positive, negative, and neutral variants with trend iconography and Storybook contract.',
+        criteria: [
+          {
+            title: 'Anatomy & composition',
+            detail: 'What the component is made of and how it combines with other patterns.'
+          },
+          {
+            title: 'Variants & states',
+            detail: 'Meaningful options, interaction states and feedback consumers need.'
+          },
+          {
+            title: 'Responsive behaviour',
+            detail: 'How the pattern adapts to available space and different product contexts.'
+          },
+          {
+            title: 'Accessibility',
+            detail: 'Semantic intent, keyboard expectations, state communication and inclusive use.'
+          },
+          {
+            title: 'Content & localisation',
+            detail: 'How labels, longer strings and translated content affect layout and comprehension.'
+          },
+          {
+            title: 'Usage guidance',
+            detail: 'When to use the pattern, when not to, and how to configure it appropriately.'
+          },
+          {
+            title: 'Implementation clarity',
+            detail: 'Details engineers need to build and maintain behaviour consistently.'
+          }
+        ]
+      },
+      specialistLibraries: [
+        {
+          title: 'Data Visualisation',
+          source: 'Forge Data vis · Bar chart / Clustered with interaction',
+          image: '/images/forge/clustered-bar-chart.png',
+          summary:
+            'Shared chart patterns and guidance for communicating analytical comparisons across data-rich products—including bar, column, donut, line, bubble, scatter, quadrant, and waterfall charts.'
+        },
+        {
+          title: 'Illustrations',
+          source: 'Forge Illustrations · Library Overview',
+          image: '/images/forge/illustrations.png',
+          summary:
+            'A recognisable visual language for explanatory, onboarding, error, and empty-state moments (Data, Discovery, Empty state, Not found, Bug fix, Time out, Info, Success, Testing, Danger, Lost, Restricted).'
+        },
+        {
+          title: 'Iconography',
+          source: 'Forge Iconography · Design (Phosphor outline & fill)',
+          image: '/images/forge/iconography.png',
+          imageClassName: 'w-full h-72 sm:h-96 object-cover object-top',
+          summary:
+            'A structured, multi-category symbol library powered by Phosphor icons across 18 categories—providing consistent outline and fill variants for actions, navigation, and interface communication.'
+        }
+      ],
+      storybookAndMcp: {
+        summary:
+          'To eliminate handoff drift between design and engineering, Forge pairs interactive Storybook documentation with an automated Figma-to-code workflow powered by Figma MCP—turning published Figma libraries into structured, machine-readable source context for both humans and AI agents.',
+        image: '/images/forge/storybook-card.jpg',
+        caption:
+          'Forge Storybook — Default Card showcasing live brand theme switching (Scintilla), LTR/RTL direction toggle, 16 typed Controls, Actions, Interactions, and built-in accessibility tooling.',
+        steps: [
+          {
+            step: '01',
+            title: 'Structured Figma Authoring',
+            detail:
+              'Components are authored using semantic Figma Variables, explicit variant/state matrices, auto-layout, and accessibility annotations so intent is encoded directly in the file.'
+          },
+          {
+            step: '02',
+            title: 'Figma MCP Context Extraction',
+            detail:
+              'AI agents read node metadata, variable definitions, layout constraints, and visual references directly from Forge Figma libraries via the Figma MCP server—removing manual redlining.'
+          },
+          {
+            step: '03',
+            title: 'Automated Code Implementation',
+            detail:
+              'Guided by custom SKILL.md playbooks and token mappings, Figma designs translate directly into React, TypeScript, CSS Modules, and token-bound component APIs.'
+          },
+          {
+            step: '04',
+            title: 'Storybook Verification Loop',
+            detail:
+              'Components ship into Storybook with typed Controls, live multi-brand & LTR/RTL switchers, Actions, Interactions tests, and WCAG accessibility checks before release.'
+          }
+        ]
+      },
+      governance: [
+        {
+          title: 'A clear route for change',
+          detail:
+            'Teams raise requests capturing the user problem, context, evidence, affected products, urgency and constraints—separating shared needs from local exceptions.'
+        },
+        {
+          title: 'Review & prioritisation',
+          detail:
+            'Requests are assessed for reuse, alignment with Forge principles, accessibility, multibrand and localisation impact, responsive behaviour, technical fit and effort.'
+        },
+        {
+          title: 'Design & engineering together',
+          detail:
+            'Accepted work is co-developed: design documents intent while engineering validates feasibility, API behaviour and maintenance cost across variants and states.'
+        },
+        {
+          title: 'Release, communicate & learn',
+          detail:
+            'Changes are versioned and shared through release notes and team channels. Adoption signals and feedback feed continuously into future priorities.'
+        }
+      ],
+      impactMetrics: [
+        { measure: 'Reduction in time to design common UI', value: '~35–45% less time per workflow (projected)' },
+        { measure: 'Engineering time saved', value: '~6–10 hrs per sprint per feature team (projected)' },
+        { measure: 'Adoption', value: '8–12+ product teams across portfolio (projected)' },
+        { measure: 'Accessibility coverage', value: '100% of 27 GA core patterns targeting WCAG 2.2 AA' },
+        { measure: 'Reuse or consistency', value: '44 shared GA & RC patterns across multiple products' }
+      ],
+      impactNote:
+        'Figures marked projected are indicative estimates based on enterprise design system benchmarks; component counts reflect the current Forge library inventory (27 GA · 17 RC).',
       outcomes: [
-        'Defined scalable multi-brand, responsive, and localisation-ready token architecture in Figma Variables synced with engineering.',
-        'Architected AI-native pipelines using Figma MCP, Figma Make, and structured SKILL.md instruction sets covering component research, Figma design authoring, SimpleLocalize variable sync, and React/TypeScript/CSS Modules/Storybook delivery.',
-        'Established WCAG AA-compliant foundations across colour contrast, typography, spacing, keyboard behaviour, and Storybook documentation.',
-        'Formalised contribution models, governance rituals, and release pipelines across product, engineering, and content teams.'
+        'Created a shared, layered token architecture linking raw primitives, semantic modes (colour & screen), component tokens, and multibrand themes.',
+        'Built and curated atomic components across GA, RC, and planned tiers with clear usage guidance and Storybook contracts.',
+        'Extended system principles beyond core UI into dedicated Data Visualisation, Illustrations, and Iconography libraries.',
+        'Established continuous governance covering intake, prioritisation, collaborative design-engineering delivery, versioning, and feedback.'
+      ],
+      outcomeSummary:
+        'Forge created a shared foundation for dunnhumby teams to design and build product experiences with greater coherence—curated to support a multibrand, accessible, responsive and localised product portfolio while making collaboration between design and engineering more straightforward.',
+      sources: [
+        { label: 'Forge Foundations', url: 'https://www.figma.com/design/kPOO823Sz7n3C9hsqLqUf8/Forge---Foundations' },
+        { label: 'Forge Components', url: 'https://www.figma.com/design/65RX3NG5Y9I1VggBDLqEYa/Forge---Components' },
+        { label: 'Forge Data vis', url: 'https://www.figma.com/design/WxBM53C2vK8SeD31WOoQLV/Forge---Data-vis' },
+        { label: 'Forge Illustrations', url: 'https://www.figma.com/design/OMUTpE6uPaMuLBsx84KcIA/Forge---Illustrations' },
+        { label: 'Forge Iconography', url: 'https://www.figma.com/design/R2kqarujZSBRrQGr8jn1a1/Forge---Iconography' }
       ],
       highlights: [
-        { label: 'Role', value: 'Design System Manager' },
-        { label: 'Scope', value: 'Strategy, Governance, Tokens & AI Pipelines' },
-        { label: 'Standards', value: 'WCAG AA · Multi-brand · Localisation' }
+        { label: 'Role', value: 'Design System Strategy, Curation & Governance' },
+        { label: 'Scope', value: 'Foundations · Components · Data Vis · Illustrations · Iconography' },
+        { label: 'Standards', value: 'Multibrand · WCAG AA · Responsive · Localisation' }
       ]
     }
   },
@@ -249,19 +450,6 @@ export const projects = [
     tools: ['UX/UI Design', 'Prototyping', 'Visual Design'],
     industry: ['Travel', 'Banking'],
     contentUrl: '/rbsTravel/rbs_travel.html'
-  },
-  {
-    id: 'accolade_ui',
-    featured: false,
-    category: 'Design Systems',
-    year: '2016',
-    client: 'Mastercard',
-    title: 'Accolade Bank Benefits Hub',
-    thumb: '/images/thumbs/accolade_dev.jpg',
-    shortDesc:
-      'A white-label, themeable web design language created for the Mastercard Benefits Optimizer (MBO) program to power plug-and-play loyalty portals for partner banks.',
-    tools: ['White-Label UI', 'Style Guides', 'Responsive Design'],
-    industry: ['Banking', 'Multi-Brand']
   }
 ];
 
