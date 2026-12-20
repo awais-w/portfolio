@@ -126,7 +126,7 @@ const ProjectModal = ({ project, onClose }) => {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/25 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#07090f]/40 via-transparent to-transparent"
                     />
                   </div>
                 )}
