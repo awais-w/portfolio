@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/portfolioData';
 import ProjectModal from '../ui/ProjectModal';
+import TiltCard from '../ui/TiltCard';
 
 const EASE = [0.22, 1, 0.36, 1];
 const categories = ['All', 'Design Systems', 'AI & Design Ops', 'Product & UI'];
@@ -114,7 +115,7 @@ const Projects = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-8 sm:mb-10">
             <AnimatePresence mode="popLayout">
               {featuredProjects.map((project, idx) => (
-                <motion.article
+                <TiltCard
                   key={project.id}
                   layout
                   initial={{ opacity: 0, y: 18 }}
@@ -122,7 +123,7 @@ const Projects = () => {
                   exit={{ opacity: 0, scale: 0.98 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE }}
-                  className="group relative studio-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent/60 focus-within:ring-offset-2 focus-within:ring-offset-canvas"
+                  className="group relative studio-card rounded-2xl overflow-hidden flex flex-col justify-between transition-shadow duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent/60 focus-within:ring-offset-2 focus-within:ring-offset-canvas"
                 >
                   <div>
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#07090f] border-b border-hairline">
@@ -182,7 +183,7 @@ const Projects = () => {
                       />
                     </button>
                   </div>
-                </motion.article>
+                </TiltCard>
               ))}
             </AnimatePresence>
           </div>
@@ -193,7 +194,7 @@ const Projects = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             <AnimatePresence mode="popLayout">
               {archiveProjects.map((project, idx) => (
-                <motion.article
+                <TiltCard
                   key={project.id}
                   layout
                   initial={{ opacity: 0, y: 16 }}
@@ -201,7 +202,7 @@ const Projects = () => {
                   exit={{ opacity: 0, scale: 0.98 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE }}
-                  className="group relative studio-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent/60 focus-within:ring-offset-2 focus-within:ring-offset-canvas"
+                  className="group relative studio-card rounded-2xl overflow-hidden flex flex-col justify-between transition-shadow duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent/60 focus-within:ring-offset-2 focus-within:ring-offset-canvas"
                 >
                   <div>
                     <div className="relative aspect-[16/10] overflow-hidden bg-surface-subtle border-b border-hairline">
@@ -242,7 +243,7 @@ const Projects = () => {
                       />
                     </button>
                   </div>
-                </motion.article>
+                </TiltCard>
               ))}
             </AnimatePresence>
           </div>
