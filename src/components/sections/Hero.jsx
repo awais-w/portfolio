@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { profile, heroMetrics, selectedImpact } from '../../data/portfolioData';
 import BackgroundBlobs from '../ui/BackgroundBlobs';
 import Caricature from '../ui/Caricature';
+import ImpactIcon from '../ui/ImpactIcon';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -188,9 +189,9 @@ const Hero = () => {
         </div>
       </section>
 
-      {/* Selected Impact Strip seamlessly bridging into Selected Work */}
-      <div className="relative z-10 border-t border-hairline bg-canvas py-10 sm:py-14 md:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Selected Impact Strip — open editorial layout separated by tapered fading dividers */}
+      <div className="relative z-10 border-t border-b border-hairline bg-canvas py-10 sm:py-14 md:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {selectedImpact.map((item, idx) => (
             <motion.div
               key={item.index}
@@ -198,9 +199,42 @@ const Hero = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE }}
-              className="studio-card rounded-2xl p-5 transition-colors duration-300"
+              className={`relative py-6 first:pt-0 last:pb-0 sm:px-6 sm:py-6 ${
+                idx % 2 === 0 ? 'sm:pl-0' : 'sm:pr-0'
+              } ${idx < 2 ? 'sm:pt-0' : 'sm:pb-0'} lg:py-1 lg:px-6 lg:first:pl-0 lg:last:pr-0`}
             >
-              <div className="flex items-center justify-between text-[11px] font-mono mb-2.5">
+              {/* Horizontal fading divider (mobile between all rows; tablet after row 1) */}
+              {idx < selectedImpact.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute bottom-0 inset-x-0 h-px lg:hidden ${
+                    idx >= 2 ? 'sm:hidden' : ''
+                  }`}
+                  style={{
+                    background:
+                      'linear-gradient(to right, transparent, var(--hairline) 18%, var(--hairline) 82%, transparent)'
+                  }}
+                />
+              )}
+
+              {/* Vertical fading divider (desktop between columns; tablet on right column) */}
+              {idx > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-0 inset-y-0 w-px hidden ${
+                    idx % 2 === 1 ? 'sm:block' : 'lg:block'
+                  }`}
+                  style={{
+                    background:
+                      'linear-gradient(to bottom, transparent, var(--hairline) 22%, var(--hairline) 78%, transparent)'
+                  }}
+                />
+              )}
+
+              <div className="mb-3.5">
+                <ImpactIcon index={item.index} />
+              </div>
+              <div className="flex items-center justify-between text-[11px] font-mono mb-2">
                 <span className="text-ink-muted">{item.index}</span>
                 <span className="text-accent-cyan">{item.metric}</span>
               </div>

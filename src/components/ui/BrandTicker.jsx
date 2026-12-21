@@ -1,42 +1,17 @@
-import React, { useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import React from 'react';
 import { brands } from '../../data/portfolioData';
 
 const BrandTicker = () => {
-  const [isPaused, setIsPaused] = useState(false);
-
   return (
     <div className="py-8 sm:py-12 border-b border-hairline bg-surface-subtle/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6 sm:mb-7 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-6 sm:mb-7">
         <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-muted">
           Organisations &amp; brands I’ve designed and engineered systems for
         </p>
-
-        <button
-          type="button"
-          aria-pressed={isPaused}
-          onClick={() => setIsPaused((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-mono text-ink-secondary bg-pill border border-hairline rounded-full hover:bg-pill-hover hover:text-ink transition-colors cursor-pointer"
-        >
-          {isPaused ? (
-            <>
-              <Play className="w-3 h-3" aria-hidden="true" />
-              <span>Play logo marquee</span>
-            </>
-          ) : (
-            <>
-              <Pause className="w-3 h-3" aria-hidden="true" />
-              <span>Pause logo marquee</span>
-            </>
-          )}
-        </button>
       </div>
 
       <div className="ticker-viewport relative overflow-hidden">
-        <div
-          className="ticker-track items-center gap-4 sm:gap-6 px-3 sm:px-4"
-          data-paused={isPaused ? 'true' : 'false'}
-        >
+        <div className="ticker-track items-center gap-4 sm:gap-6 px-3 sm:px-4">
           {[...brands, ...brands].map((brand, index) => (
             <div
               key={`${brand.name}-${index}`}

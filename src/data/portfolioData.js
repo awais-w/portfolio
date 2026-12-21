@@ -303,13 +303,6 @@ export const projects = [
       ],
       outcomeSummary:
         'Forge created a shared foundation for dunnhumby teams to design and build product experiences with greater coherence—curated to support a multibrand, accessible, responsive and localised product portfolio while making collaboration between design and engineering more straightforward.',
-      sources: [
-        { label: 'Forge Foundations', url: 'https://www.figma.com/design/kPOO823Sz7n3C9hsqLqUf8/Forge---Foundations' },
-        { label: 'Forge Components', url: 'https://www.figma.com/design/65RX3NG5Y9I1VggBDLqEYa/Forge---Components' },
-        { label: 'Forge Data vis', url: 'https://www.figma.com/design/WxBM53C2vK8SeD31WOoQLV/Forge---Data-vis' },
-        { label: 'Forge Illustrations', url: 'https://www.figma.com/design/OMUTpE6uPaMuLBsx84KcIA/Forge---Illustrations' },
-        { label: 'Forge Iconography', url: 'https://www.figma.com/design/R2kqarujZSBRrQGr8jn1a1/Forge---Iconography' }
-      ],
       highlights: [
         { label: 'Role', value: 'Design System Strategy, Curation & Governance' },
         { label: 'Scope', value: 'Foundations · Components · Data Vis · Illustrations · Iconography' },
