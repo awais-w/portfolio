@@ -1,23 +1,13 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ICON_BASE_DELAY, getElasticSvgProps } from './elasticIcon';
 
 const EASE = [0.22, 1, 0.36, 1];
-const viewOpts = { once: false, amount: 0.35 };
-const BASE_DELAY = 0.2;
+const BASE_DELAY = ICON_BASE_DELAY;
 
 const LeadershipIcon = ({ title }) => {
   const prefersReducedMotion = useReducedMotion();
-  const baseProps = {
-    width: 40,
-    height: 40,
-    viewBox: '0 0 48 48',
-    fill: 'none',
-    'aria-hidden': 'true',
-    className: 'shrink-0 overflow-visible',
-    initial: prefersReducedMotion ? 'show' : 'hidden',
-    whileInView: 'show',
-    viewport: viewOpts
-  };
+  const baseProps = getElasticSvgProps(prefersReducedMotion, 40);
 
   if (title.includes('Governance')) {
     // Shield + checkmark
