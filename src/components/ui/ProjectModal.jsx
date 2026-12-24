@@ -1,28 +1,211 @@
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { X, ExternalLink, CheckCircle2 } from 'lucide-react';
 import CustomProjectDetails from './CustomProjectDetails';
 
-const ProjectModal = ({ project, onClose }) => {
+const MORPH_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const MORPH_CLOSE_EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+const MORPH_OPEN_MS = 420;
+const MORPH_CLOSE_MS = 280;
+
+const getFlipTransform = (sourceRect, targetRect) => {
+  const dx = sourceRect.left + sourceRect.width / 2 - (targetRect.left + targetRect.width / 2);
+  const dy = sourceRect.top + sourceRect.height / 2 - (targetRect.top + targetRect.height / 2);
+  const sx = Math.max(0.05, sourceRect.width / targetRect.width);
+  const sy = Math.max(0.05, sourceRect.height / targetRect.height);
+  return `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+};
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ProjectModal = ({ project, originEl, onClose }) => {
   const dialogRef = useRef(null);
+  const contentRef = useRef(null);
+  const activeOriginRef = useRef(null);
+  const isClosingRef = useRef(false);
+  const animsRef = useRef([]);
   const titleId = useId();
 
-  useEffect(() => {
+  const cancelAnims = useCallback(() => {
+    animsRef.current.forEach((anim) => anim.cancel());
+    animsRef.current = [];
+  }, []);
+
+  const restoreOrigin = useCallback(() => {
+    if (activeOriginRef.current) {
+      activeOriginRef.current.style.opacity = '';
+      activeOriginRef.current = null;
+    }
+  }, []);
+
+  const finalizeClose = useCallback(() => {
+    const dialog = dialogRef.current;
+    cancelAnims();
+    restoreOrigin();
+    isClosingRef.current = false;
+    if (dialog) {
+      dialog.removeAttribute('data-closing');
+      dialog.removeAttribute('data-morph');
+      if (dialog.open) {
+        dialog.returnValue = '';
+        dialog.close();
+      }
+    }
+  }, [cancelAnims, restoreOrigin]);
+
+  const requestClose = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !dialog.open || isClosingRef.current) return;
+
+    const source = activeOriginRef.current;
+    const canMorph =
+      source &&
+      document.body.contains(source) &&
+      !prefersReducedMotion() &&
+      typeof dialog.animate === 'function';
+
+    if (!canMorph) {
+      dialog.close();
+      return;
+    }
+
+    isClosingRef.current = true;
+    cancelAnims();
+
+    const targetRect = dialog.getBoundingClientRect();
+    const sourceRect = source.getBoundingClientRect();
+
+    // If card scrolled completely out of viewport, fade out gracefully instead
+    const offscreen =
+      sourceRect.bottom < 0 ||
+      sourceRect.top > window.innerHeight ||
+      sourceRect.right < 0 ||
+      sourceRect.left > window.innerWidth;
+
+    dialog.setAttribute('data-morph', 'true');
+    dialog.setAttribute('data-closing', 'true');
+
+    const endTransform = offscreen
+      ? 'translate3d(0, 16px, 0) scale(0.96)'
+      : getFlipTransform(sourceRect, targetRect);
+
+    const dialogAnim = dialog.animate(
+      [
+        { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1 },
+        { transform: endTransform, opacity: 0 },
+      ],
+      {
+        duration: MORPH_CLOSE_MS,
+        easing: MORPH_CLOSE_EASE,
+        fill: 'forwards',
+      }
+    );
+
+    const innerAnims = [];
+    if (contentRef.current) {
+      innerAnims.push(
+        contentRef.current.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          {
+            duration: Math.round(MORPH_CLOSE_MS * 0.55),
+            easing: 'ease-in',
+            fill: 'forwards',
+          }
+        )
+      );
+    }
+
+    animsRef.current = [dialogAnim, ...innerAnims];
+
+    dialogAnim.onfinish = () => {
+      finalizeClose();
+    };
+  }, [cancelAnims, finalizeClose]);
+
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (project) {
-      if (!dialog.open) {
-        dialog.showModal();
+      isClosingRef.current = false;
+      cancelAnims();
+
+      const canMorph =
+        originEl &&
+        document.body.contains(originEl) &&
+        !prefersReducedMotion() &&
+        typeof dialog.animate === 'function';
+
+      if (canMorph) {
+        activeOriginRef.current = originEl;
+        dialog.setAttribute('data-morph', 'true');
+        dialog.removeAttribute('data-closing');
+
+        const sourceRect = activeOriginRef.current.getBoundingClientRect();
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+        const targetRect = dialog.getBoundingClientRect();
+        activeOriginRef.current.style.opacity = '0';
+
+        const startTransform = getFlipTransform(sourceRect, targetRect);
+        const dialogAnim = dialog.animate(
+          [
+            { transform: startTransform, opacity: 0.88 },
+            { transform: 'translate3d(0, 0, 0) scale(1, 1)', opacity: 1 },
+          ],
+          {
+            duration: MORPH_OPEN_MS,
+            easing: MORPH_OPEN_EASE,
+          }
+        );
+
+        const innerAnims = [];
+        if (contentRef.current) {
+          innerAnims.push(
+            contentRef.current.animate(
+              [
+                { opacity: 0, transform: 'translate3d(0, 10px, 0)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+              ],
+              {
+                duration: 280,
+                delay: 90,
+                easing: MORPH_OPEN_EASE,
+                fill: 'backwards',
+              }
+            )
+          );
+        }
+
+        animsRef.current = [dialogAnim, ...innerAnims];
+      } else {
+        restoreOrigin();
+        dialog.removeAttribute('data-morph');
+        dialog.removeAttribute('data-closing');
+        if (!dialog.open) {
+          dialog.showModal();
+        }
       }
     } else if (dialog.open) {
-      dialog.close();
+      finalizeClose();
+    } else {
+      restoreOrigin();
     }
-  }, [project]);
+  }, [project, originEl, cancelAnims, finalizeClose, restoreOrigin]);
 
-  // Fallback for browsers without native closedby="any" support (e.g. Safari)
+  useEffect(() => {
+    return () => {
+      cancelAnims();
+      restoreOrigin();
+    };
+  }, [cancelAnims, restoreOrigin]);
+
+  // Animate backdrop clicks (outside dialog bounds) in all browsers
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+    if (!dialog) return;
 
     const isOutside = (e) => {
       const r = dialog.getBoundingClientRect();
@@ -40,7 +223,7 @@ const ProjectModal = ({ project, onClose }) => {
     };
     const onPointerUp = (e) => {
       if (pressedOutside && isOutside(e) && dialog.open) {
-        dialog.close();
+        requestClose();
       }
       pressedOutside = false;
     };
@@ -51,14 +234,24 @@ const ProjectModal = ({ project, onClose }) => {
       dialog.removeEventListener('pointerdown', onPointerDown);
       dialog.removeEventListener('pointerup', onPointerUp);
     };
-  }, []);
+  }, [requestClose]);
 
   const handleClose = () => {
     const dialog = dialogRef.current;
+    cancelAnims();
+    restoreOrigin();
+    isClosingRef.current = false;
     if (dialog) {
+      dialog.removeAttribute('data-closing');
+      dialog.removeAttribute('data-morph');
       dialog.returnValue = '';
     }
     onClose();
+  };
+
+  const handleCancel = (e) => {
+    e.preventDefault();
+    requestClose();
   };
 
   const hasLegacyCustomDetails =
@@ -70,10 +263,10 @@ const ProjectModal = ({ project, onClose }) => {
       className="project-dialog"
       aria-labelledby={titleId}
       onClose={handleClose}
-      {...{ closedby: 'any' }}
+      onCancel={handleCancel}
     >
       {project && (
-        <>
+        <div ref={contentRef} className="flex flex-col flex-1 min-h-0">
           {/* Modal Header */}
           <div className="flex items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-hairline bg-surface shrink-0">
             <div className="min-w-0">
@@ -104,7 +297,7 @@ const ProjectModal = ({ project, onClose }) => {
               <button
                 type="button"
                 autoFocus
-                onClick={() => dialogRef.current?.close()}
+                onClick={requestClose}
                 aria-label="Close case study"
                 className="inline-flex items-center justify-center w-11 h-11 rounded-full text-ink-secondary hover:text-ink hover:bg-pill transition-colors cursor-pointer"
               >
@@ -556,7 +749,7 @@ const ProjectModal = ({ project, onClose }) => {
               />
             ) : null}
           </div>
-        </>
+        </div>
       )}
     </dialog>
   );

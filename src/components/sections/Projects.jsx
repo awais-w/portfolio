@@ -19,6 +19,7 @@ const findProjectFromUrl = () => {
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [originEl, setOriginEl] = useState(null);
 
   // Sync deep-linked ?section=<projectId> on initial load & browser back/forward
   useEffect(() => {
@@ -28,13 +29,16 @@ const Projects = () => {
     }
 
     const handlePopState = () => {
-      setSelectedProject(findProjectFromUrl());
+      const next = findProjectFromUrl();
+      setSelectedProject(next);
+      if (!next) setOriginEl(null);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const openProject = useCallback((project) => {
+  const openProject = useCallback((project, sourceEl = null) => {
+    setOriginEl(sourceEl);
     setSelectedProject(project);
     const url = new URL(window.location.href);
     if (url.searchParams.get('section') !== project.id) {
@@ -45,6 +49,7 @@ const Projects = () => {
 
   const closeProject = useCallback(() => {
     setSelectedProject(null);
+    setOriginEl(null);
     const url = new URL(window.location.href);
     if (url.searchParams.has('section')) {
       url.searchParams.delete('section');
@@ -117,6 +122,7 @@ const Projects = () => {
               {featuredProjects.map((project, idx) => (
                 <TiltCard
                   key={project.id}
+                  data-project-card={project.id}
                   layout
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -173,7 +179,7 @@ const Projects = () => {
                   <div className="px-5 sm:px-6 pb-5 sm:pb-6">
                     <button
                       type="button"
-                      onClick={() => openProject(project)}
+                      onClick={(e) => openProject(project, e.currentTarget.closest('[data-project-card]'))}
                       className="w-full pt-3.5 min-h-[44px] border-t border-hairline flex items-center justify-between text-sm font-medium text-ink group-hover:text-accent-cyan transition-colors cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
                     >
                       <span>Read case study</span>
@@ -196,6 +202,7 @@ const Projects = () => {
               {archiveProjects.map((project, idx) => (
                 <TiltCard
                   key={project.id}
+                  data-project-card={project.id}
                   layout
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -233,7 +240,7 @@ const Projects = () => {
                   <div className="px-5 pb-5">
                     <button
                       type="button"
-                      onClick={() => openProject(project)}
+                      onClick={(e) => openProject(project, e.currentTarget.closest('[data-project-card]'))}
                       className="w-full pt-3 min-h-[44px] border-t border-hairline flex items-center justify-between text-sm font-medium text-ink group-hover:text-accent-cyan transition-colors cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
                     >
                       <span>View details</span>
@@ -252,6 +259,7 @@ const Projects = () => {
 
       <ProjectModal
         project={selectedProject}
+        originEl={originEl}
         onClose={closeProject}
       />
     </section>
