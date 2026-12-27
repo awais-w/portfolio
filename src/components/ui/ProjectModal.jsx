@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { X, ExternalLink, CheckCircle2 } from 'lucide-react';
 import CustomProjectDetails from './CustomProjectDetails';
+import MetricsInfographic from './MetricsInfographic';
 
 const MORPH_OPEN_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const MORPH_CLOSE_EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
@@ -362,6 +363,8 @@ const ProjectModal = ({ project, originEl, onClose }) => {
                       </div>
                     ))}
                   </dl>
+
+                  {project.id === 'forge_ai' && <MetricsInfographic />}
 
                   <div className="space-y-4">
                     {project.caseStudy.subtitle && (

@@ -144,7 +144,215 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .infographic {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        padding: 22px;
         margin-bottom: 44px;
+      }
+
+      .infographic-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .infographic-head h2 {
+        margin-bottom: 2px;
+      }
+
+      .infographic-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      .legend-pills {
+        display: flex;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+      }
+
+      .legend-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+        color: var(--ink);
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .kpi-tile {
+        background: var(--bg);
+        border: 1px solid var(--hairline);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .kpi-tile-ring {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .kpi-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+
+      .kpi-val {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+
+      .kpi-sub {
+        font-size: 12px;
+        color: var(--ink-secondary);
+        margin: 6px 0 0;
+        line-height: 1.35;
+      }
+
+      .meter-track {
+        height: 10px;
+        border-radius: 999px;
+        background: var(--surface-soft);
+        border: 1px solid var(--hairline);
+        overflow: hidden;
+        display: flex;
+      }
+
+      .meter-meta {
+        display: flex;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--ink-muted);
+        margin-top: 5px;
+      }
+
+      .sprint-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 26px;
+      }
+
+      .sprint-bars span {
+        flex: 1;
+        border-radius: 3px;
+        background: var(--accent-blue);
+      }
+
+      .team-dots {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+      }
+
+      .team-dots span {
+        height: 9px;
+        border-radius: 999px;
+        background: var(--accent-blue);
+      }
+
+      .team-dots span.soft {
+        opacity: 0.35;
+      }
+
+      .inventory-box {
+        background: var(--bg);
+        border: 1px solid var(--hairline);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .inventory-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 12.5px;
+      }
+
+      .inventory-bar {
+        display: flex;
+        gap: 2px;
+        height: 12px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface-soft);
+      }
+
+      .inventory-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .inv-stat {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .inv-stat strong {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 17px;
+        color: var(--ink);
+      }
+
+      .inv-stat span {
+        font-size: 11.5px;
+        color: var(--ink-secondary);
+      }
+
+      .infographic-note {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin: 12px 0 0;
       }
 
       .card {
@@ -419,6 +627,103 @@
           <dd>Multibrand · WCAG AA · Responsive · Localisation</dd>
         </div>
       </dl>
+
+      <figure class="infographic" aria-label="Forge design system impact metrics and library inventory infographic">
+        <div class="infographic-head">
+          <div>
+            <h2>Forge at a Glance</h2>
+            <p class="infographic-title">Impact &amp; System Inventory</p>
+          </div>
+          <div class="legend-pills">
+            <span class="legend-pill"><span class="dot" style="background: var(--accent)"></span>27 GA</span>
+            <span class="legend-pill"><span class="dot" style="background: var(--accent-blue)"></span>17 RC</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div>
+              <div class="kpi-label">Design Time</div>
+              <div class="kpi-val">~35–45%</div>
+              <p class="kpi-sub">less time per common UI workflow</p>
+            </div>
+            <div>
+              <div class="meter-track">
+                <div style="width: 35%; background: var(--accent)"></div>
+                <div style="width: 10%; background: var(--accent); opacity: 0.5"></div>
+              </div>
+              <div class="meter-meta"><span>0%</span><span>35–45% faster</span><span>100%</span></div>
+            </div>
+          </div>
+
+          <div class="kpi-tile">
+            <div>
+              <div class="kpi-label">Eng. Saved</div>
+              <div class="kpi-val">~6–10 hrs</div>
+              <p class="kpi-sub">per sprint per feature team</p>
+            </div>
+            <div>
+              <div class="sprint-bars" aria-hidden="true">
+                <span style="height: 38%"></span>
+                <span style="height: 53%"></span>
+                <span style="height: 68%"></span>
+                <span style="height: 83%; opacity: 0.45"></span>
+                <span style="height: 98%; opacity: 0.45"></span>
+              </div>
+              <div class="meter-meta"><span>2h</span><span>target 6–10h</span></div>
+            </div>
+          </div>
+
+          <div class="kpi-tile">
+            <div>
+              <div class="kpi-label">Adoption</div>
+              <div class="kpi-val">8–12+</div>
+              <p class="kpi-sub">product teams across portfolio</p>
+            </div>
+            <div>
+              <div class="team-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span class="soft"></span><span class="soft"></span><span class="soft"></span><span class="soft"></span>
+              </div>
+              <div class="meter-meta"><span>core 8 · expanding to 12+</span></div>
+            </div>
+          </div>
+
+          <div class="kpi-tile kpi-tile-ring">
+            <div>
+              <div class="kpi-label">Accessibility</div>
+              <div class="kpi-val">100%</div>
+              <p class="kpi-sub">of 27 GA core patterns<br /><span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 10px;">WCAG 2.2 AA</span></p>
+            </div>
+            <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink: 0;">
+              <circle cx="32" cy="32" r="25" fill="none" stroke="var(--hairline)" stroke-width="6"></circle>
+              <circle cx="32" cy="32" r="25" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-dasharray="157.08" stroke-dashoffset="0" transform="rotate(-90 32 32)"></circle>
+              <path d="M23 32.5L29 38.5L41 26" fill="none" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="inventory-box">
+          <div class="inventory-head">
+            <strong style="color: var(--ink);">Shared Component Library <span style="font-family: 'JetBrains Mono', monospace; color: var(--accent); margin-left: 4px;">44 patterns</span></strong>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-muted);">27 GA (61%) · 17 RC (39%)</span>
+          </div>
+          <div class="inventory-bar" role="img" aria-label="27 General Availability components (61 percent) and 17 Release Candidate components (39 percent)">
+            <div style="width: 61.36%; background: var(--accent);"></div>
+            <div style="width: 38.64%; background: var(--accent-blue);"></div>
+          </div>
+          <div class="inventory-stats">
+            <div class="inv-stat"><strong>18</strong><span>icon categories</span></div>
+            <div class="inv-stat"><strong>12</strong><span>illustration states</span></div>
+            <div class="inv-stat"><strong>8</strong><span>chart patterns</span></div>
+            <div class="inv-stat"><strong>16</strong><span>Storybook controls</span></div>
+          </div>
+        </div>
+
+        <figcaption class="infographic-note">
+          Indicative estimates based on enterprise design system benchmarks; inventory counts reflect the current Forge library.
+        </figcaption>
+      </figure>
 
       <section>
         <div class="grid-2">
