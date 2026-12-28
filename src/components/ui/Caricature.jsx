@@ -1,10 +1,10 @@
-import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
-import avatarHeadSrc from '../../assets/avatarHead.png';
-import avatarBodySrc from '../../assets/avatarBody.png';
-import avatarUpperSleeveSrc from '../../assets/avatarUpperSleeve.png';
-import avatarArmSrc from '../../assets/avatarArm.png';
-import avatarHandFrontSrc from '../../assets/avatarHandFront.png';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import avatarHeadSrc from '../../assets/avatarHead.avif';
+import avatarBodySrc from '../../assets/avatarBody.avif';
+import avatarUpperSleeveSrc from '../../assets/avatarUpperSleeve.avif';
+import avatarArmSrc from '../../assets/avatarArm.avif';
+import avatarHandFrontSrc from '../../assets/avatarHandFront.avif';
 
 // Logical Retina canvas dimensions (420x620)
 const STAGE_W = 420;
@@ -440,6 +440,7 @@ const Caricature = ({
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const canvasRef = useRef(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const simRef = useRef({
     headImg: null,
@@ -482,9 +483,12 @@ const Caricature = ({
     let cancelled = false;
 
     const loadImg = (src) =>
-      new Promise((resolve) => {
+      new Promise((resolve, reject) => {
         const img = new Image();
+        img.decoding = 'async';
+        img.fetchPriority = 'high';
         img.onload = () => resolve(img);
+        img.onerror = reject;
         img.src = src;
       });
 
@@ -1022,8 +1026,16 @@ const Caricature = ({
       );
       observer.observe(canvas);
 
-      // Render first frame immediately, then loop while visible
-      rafId = requestAnimationFrame(renderFrame);
+      // Render first frame immediately, then reveal & loop while visible
+      let revealed = false;
+      const wrappedFirstFrame = (now) => {
+        renderFrame(now);
+        if (!revealed && !cancelled) {
+          revealed = true;
+          setIsLoaded(true);
+        }
+      };
+      rafId = requestAnimationFrame(wrappedFirstFrame);
     });
 
     return () => {
@@ -1039,8 +1051,37 @@ const Caricature = ({
       aria-label="Animated illustrated avatar of Awais Waheed tossing a colour tokens card"
       className={`relative select-none ${className}`}
     >
-      <canvas
+      <AnimatePresence>
+        {!isLoaded && (
+          <motion.div
+            key="caricature-loader"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-hairline border-t-accent-cyan animate-spin" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <motion.canvas
         ref={canvasRef}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+        animate={
+          isLoaded
+            ? { opacity: 1, y: 0 }
+            : prefersReducedMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: 28 }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.15 }
+            : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
+        }
         className={`will-change-transform block aspect-[420/620] h-auto max-w-none mx-auto ${canvasClassName}`}
       />
     </div>

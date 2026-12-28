@@ -149,7 +149,7 @@ export const projects = [
       tokenArchitecture: {
         summary:
           'Forge’s foundation is organised as a layered token architecture. Each layer has a distinct purpose, creating a clear path from a foundational value to its use in a product interface—supporting multibrand theming, light/dark modes, responsive density, and localisation.',
-        image: '/images/forge/tokens-architecture.png',
+        image: '/images/forge/tokens-architecture.avif',
         caption:
           'Forge Foundations — Token structure showing Primitives, Semantic (Color mode & Screen mode), Components, and Themes.',
         layers: [
@@ -173,7 +173,7 @@ export const projects = [
       componentsSection: {
         summary:
           'Forge components are built on the foundations and organised using atomic design—spanning 27 General Availability (GA) components, 17 Release Candidate (RC) components, and upcoming patterns in active development. Every component is evaluated as a documented contract for both designers and engineers.',
-        image: '/images/forge/kpi-card.png',
+        image: '/images/forge/kpi-card.avif',
         caption:
           'Forge Components — KPI Card (General availability / GA) showcasing positive, negative, and neutral variants with trend iconography and Storybook contract.',
         criteria: [
@@ -211,21 +211,21 @@ export const projects = [
         {
           title: 'Data Visualisation',
           source: 'Forge Data vis · Bar chart / Clustered with interaction',
-          image: '/images/forge/clustered-bar-chart.png',
+          image: '/images/forge/clustered-bar-chart.avif',
           summary:
             'Shared chart patterns and guidance for communicating analytical comparisons across data-rich products—including bar, column, donut, line, bubble, scatter, quadrant, and waterfall charts.'
         },
         {
           title: 'Illustrations',
           source: 'Forge Illustrations · Library Overview',
-          image: '/images/forge/illustrations.png',
+          image: '/images/forge/illustrations.avif',
           summary:
             'A recognisable visual language for explanatory, onboarding, error, and empty-state moments (Data, Discovery, Empty state, Not found, Bug fix, Time out, Info, Success, Testing, Danger, Lost, Restricted).'
         },
         {
           title: 'Iconography',
           source: 'Forge Iconography · Design (Phosphor outline & fill)',
-          image: '/images/forge/iconography.png',
+          image: '/images/forge/iconography.avif',
           imageClassName: 'w-full h-72 sm:h-96 object-cover object-top',
           summary:
             'A structured, multi-category symbol library powered by Phosphor icons across 18 categories—providing consistent outline and fill variants for actions, navigation, and interface communication.'
@@ -234,7 +234,7 @@ export const projects = [
       storybookAndMcp: {
         summary:
           'To eliminate handoff drift between design and engineering, Forge pairs interactive Storybook documentation with an automated Figma-to-code workflow powered by Figma MCP—turning published Figma libraries into structured, machine-readable source context for both humans and AI agents.',
-        image: '/images/forge/storybook-card.jpg',
+        image: '/images/forge/storybook-card.avif',
         caption:
           'Forge Storybook — Default Card showcasing live brand theme switching (Scintilla), LTR/RTL direction toggle, 16 typed Controls, Actions, Interactions, and built-in accessibility tooling.',
         steps: [
@@ -382,7 +382,7 @@ export const projects = [
     year: '2023',
     client: 'British Gas',
     title: 'Spark Design System',
-    thumb: '/spark/Spark_files/YUfZdMC3osEO9JGiUbveBaqi1e0.png',
+    thumb: '/images/thumbs/spark-hero.avif',
     shortDesc:
       'Comprehensive case study detailing the creation of a scalable multi-brand design system for a new British Gas digital product—from research and token foundations to governance.',
     tools: ['Figma', 'Design Systems', 'User Research', 'Governance', 'Testing'],
@@ -396,7 +396,7 @@ export const projects = [
     year: '2022',
     client: 'Centrica / British Gas',
     title: 'Centrica — Design Ops Setup',
-    thumb: '/images/thumbs/centrica_designOps.jpg',
+    thumb: '/images/thumbs/centrica_designOps.avif',
     shortDesc:
       'A strategic Design Operations initiative establishing team rituals, contribution workflows, governance standards, and collaborative tooling across a multi-brand design organisation.',
     tools: ['Design Ops', 'Governance', 'Workshops', 'Figma Plugins'],
@@ -410,7 +410,7 @@ export const projects = [
     year: '2022',
     client: 'British Gas',
     title: 'British Gas — Brand Refresh',
-    thumb: '/images/thumbs/bg_brandRefresh.jpg',
+    thumb: '/images/thumbs/bg_brandRefresh.avif',
     shortDesc:
       'A digital visual identity refresh for British Gas spanning research, audit analysis, ideation, component UI updates, and usability validation across customer journeys.',
     tools: ['Research', 'UI Design', 'Design Tokens', 'Usability Testing'],
@@ -424,7 +424,7 @@ export const projects = [
     year: '2018',
     client: 'NatWest',
     title: 'NatWest Premier App',
-    thumb: '/images/thumbs/natwest_ui.jpg',
+    thumb: '/images/thumbs/natwest_ui.avif',
     shortDesc:
       'A premium mobile application for NatWest Premier account holders, bringing together curated travel, cinema, and lifestyle benefits in a refined booking experience.',
     tools: ['UI Design', 'Visual Language', 'Prototyping', 'Zeplin'],
@@ -437,7 +437,7 @@ export const projects = [
     year: '2017',
     client: 'RBS',
     title: 'RBS Travel Platform',
-    thumb: '/images/thumbs/rbs_travel.jpg',
+    thumb: '/images/thumbs/rbs_travel.avif',
     shortDesc:
       'A dedicated travel booking platform for Royal Bank of Scotland customers providing seamless discovery and redemption of exclusive travel offers and loyalty benefits.',
     tools: ['UX/UI Design', 'Prototyping', 'Visual Design'],
@@ -469,7 +469,7 @@ export const experiences = [
     role: 'Design System Design Lead',
     period: 'Jan 2024 – Jun 2024',
     location: 'London',
-    logo: '/images/logos/bpp.png',
+    logo: '/images/logos/bpp.avif',
     color: '#818CF8',
     url: 'https://www.bpp.com/',
     summary:
@@ -543,7 +543,7 @@ export const experiences = [
     role: 'Lead Product Designer / UI Developer',
     period: 'Mar 2019 – Apr 2021',
     location: 'Milton Keynes',
-    logo: '/images/logos/sainsburys.png',
+    logo: '/images/logos/sainsburys.avif',
     color: '#FB923C',
     url: 'https://www.sainsburys.co.uk/',
     summary:
@@ -592,14 +592,14 @@ export const earlierExperience = [
 
 export const brands = [
   { name: 'dunnhumby', logo: '/images/logos/dunnhumby.png', height: '24px' },
-  { name: 'BPP', logo: '/images/logos/bpp.png', height: '28px' },
+  { name: 'BPP', logo: '/images/logos/bpp.avif', height: '28px' },
   { name: 'Alchemy', logo: '/images/logos/alchemy.svg', height: '22px' },
   { name: 'Fold7', logo: '/images/logos/fold7.svg', height: '18px' },
   { name: 'Regus', logo: '/images/logos/regus.svg', height: '36px' },
   { name: 'British Gas', logo: '/images/logos/britishgas.png', height: '28px' },
   { name: 'Autodesk', logo: '/images/logos/autodesk.png', height: '20px' },
-  { name: "Sainsbury's", logo: '/images/logos/sainsburys.png', height: '24px' },
-  { name: 'Argos', logo: '/images/logos/argos.png', height: '24px' },
+  { name: "Sainsbury's", logo: '/images/logos/sainsburys.avif', height: '24px' },
+  { name: 'Argos', logo: '/images/logos/argos.avif', height: '24px' },
   { name: 'Pearson', logo: '/images/logos/pearson.svg', height: '38px' },
   { name: 'Mastercard', logo: '/images/logos/mastercard.png', height: '28px' },
   { name: 'NatWest', logo: '/images/logos/natwest.png', height: '24px' },
